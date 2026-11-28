@@ -12,14 +12,14 @@ Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 
 [sources]
-BayesianNetworkFormats = {path = "../../BayesianNetworkFormats.jl"}
-BayesianNetworkInference = {path = "../../BayesianNetworkInference.jl"}
-BayesianNetworks = {path = "../../BayesianNetworks.jl"}
-CategoricalBayesianNetworks = {path = "../../CategoricalBayesianNetworks.jl"}
-CategoricalInfluenceDiagrams = {path = "../../CategoricalInfluenceDiagrams.jl"}
+BayesianNetworkFormats = {url = "https://github.com/ecorecipes/BayesianNetworkFormats.jl"}
+BayesianNetworkInference = {url = "https://github.com/ecorecipes/BayesianNetworkInference.jl"}
+BayesianNetworks = {url = "https://github.com/ecorecipes/BayesianNetworks.jl"}
+CategoricalBayesianNetworks = {url = "https://github.com/ecorecipes/CategoricalBayesianNetworks.jl"}
+CategoricalInfluenceDiagrams = {url = "https://github.com/ecorecipes/CategoricalInfluenceDiagrams.jl"}
 EcologicalBayesianNetworks = {path = ".."}
-FiniteKernels = {path = "../../FiniteKernels.jl"}
-InfluenceDiagrams = {path = "../../InfluenceDiagrams.jl"}
+FiniteKernels = {url = "https://github.com/ecorecipes/FiniteKernels.jl"}
+InfluenceDiagrams = {url = "https://github.com/ecorecipes/InfluenceDiagrams.jl"}
 
 [compat]
 CSV = "0.10"

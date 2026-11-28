@@ -12,16 +12,16 @@ Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 Downloads = "f43a241f-c20a-4ad4-852c-f6b1247861c6"
 FiniteKernels = "2ee73795-50db-4096-9573-22982ed4949b"
 InfluenceDiagrams = "cd3dbe2d-275d-4a8e-841a-d44f7f7abf07"
-Scratch = "6c6a2e73-6563-6170-7368-637461726353"
 SHA = "ea8e919c-243c-51af-8825-aaa63cd721ce"
+Scratch = "6c6a2e73-6563-6170-7368-637461726353"
 TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 
 [sources]
-BayesianNetworkFormats = {path = "../BayesianNetworkFormats.jl"}
-BayesianNetworkInference = {path = "../BayesianNetworkInference.jl"}
-BayesianNetworks = {path = "../BayesianNetworks.jl"}
-InfluenceDiagrams = {path = "../InfluenceDiagrams.jl"}
-FiniteKernels = {path = "../FiniteKernels.jl"}
+BayesianNetworkFormats = {url = "https://github.com/ecorecipes/BayesianNetworkFormats.jl"}
+BayesianNetworkInference = {url = "https://github.com/ecorecipes/BayesianNetworkInference.jl"}
+BayesianNetworks = {url = "https://github.com/ecorecipes/BayesianNetworks.jl"}
+FiniteKernels = {url = "https://github.com/ecorecipes/FiniteKernels.jl"}
+InfluenceDiagrams = {url = "https://github.com/ecorecipes/InfluenceDiagrams.jl"}
 
 [compat]
 BayesianNetworkFormats = "0.1"
@@ -34,9 +34,9 @@ FiniteKernels = "0.1"
 InfluenceDiagrams = "0.1"
 SHA = "0.7, 1"
 Scratch = "1"
-Test = "1"
 TOML = "1"
-julia = "1.12"
+Test = "1"
+julia = "1.13"
 
 [extras]
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
