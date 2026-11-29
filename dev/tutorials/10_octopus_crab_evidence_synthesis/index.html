@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="referrer" content="no-referrer"/><title>Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol · EcologicalBayesianNetworks.jl</title><meta name="title" content="Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol · EcologicalBayesianNetworks.jl"/><meta property="og:title" content="Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol · EcologicalBayesianNetworks.jl"/><meta property="twitter:title" content="Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol · EcologicalBayesianNetworks.jl"/><meta name="description" content="Documentation for EcologicalBayesianNetworks.jl."/><meta property="og:description" content="Documentation for EcologicalBayesianNetworks.jl."/><meta property="twitter:description" content="Documentation for EcologicalBayesianNetworks.jl."/><meta property="og:url" content="https://ecorecipes.github.io/EcologicalBayesianNetworks.jl/tutorials/10_octopus_crab_evidence_synthesis/"/><meta property="twitter:url" content="https://ecorecipes.github.io/EcologicalBayesianNetworks.jl/tutorials/10_octopus_crab_evidence_synthesis/"/><link rel="canonical" href="https://ecorecipes.github.io/EcologicalBayesianNetworks.jl/tutorials/10_octopus_crab_evidence_synthesis/"/><script data-outdated-warner src="../../assets/warner.js"></script><link href="https://cdnjs.cloudflare.com/ajax/libs/lato-font/3.0.0/css/lato-font.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/juliamono/0.63.2/juliamono.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/fontawesome.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/solid.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/brands.min.css" rel="stylesheet" type="text/css"/><link href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css" rel="stylesheet" type="text/css"/><script>documenterBaseURL="../.."</script><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" data-main="../../assets/documenter.js"></script><script src="../../search_index.js"></script><script src="../../siteinfo.js"></script><script src="../../../versions.js"></script><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-mocha.css" data-theme-name="catppuccin-mocha"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-macchiato.css" data-theme-name="catppuccin-macchiato"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-frappe.css" data-theme-name="catppuccin-frappe"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/catppuccin-latte.css" data-theme-name="catppuccin-latte"/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-dark.css" data-theme-name="documenter-dark" data-theme-primary-dark/><link class="docs-theme-link" rel="stylesheet" type="text/css" href="../../assets/themes/documenter-light.css" data-theme-name="documenter-light" data-theme-primary/><script src="../../assets/themeswap.js"></script><link href="../../assets/documentercitations/citations-hover.css" rel="stylesheet" type="text/css"/><link href="../../assets/documentercitations/citations.css" rel="stylesheet" type="text/css"/><script src="../../assets/documentercitations/citations-data.js"></script><script src="../../assets/documentercitations/citations-hover.js"></script><script src="../../assets/documentercitations/citations-backlinks.js"></script></head><body><div id="documenter"><nav class="docs-sidebar"><div class="docs-package-name"><span class="docs-autofit"><a href="../../">EcologicalBayesianNetworks.jl</a></span></div><button class="docs-search-query input is-rounded is-small is-clickable my-2 mx-auto py-1 px-2" id="documenter-search-query">Search docs (Ctrl + /)</button><ul class="docs-menu"><li><a class="tocitem" href="../../">Home</a></li><li><a class="tocitem" href="../../api/">API Reference</a></li><li><a class="tocitem" href="../../references/">References</a></li><li><span class="tocitem">Tutorials</span><ul><li><a class="tocitem" href="../01_model_zoo_tour/">A tour of the model zoo</a></li><li><a class="tocitem" href="../02_reference_habitat_network/">The reference habitat network</a></li><li><a class="tocitem" href="../03_management_influence_diagram/">The grazing-management influence diagram</a></li><li><a class="tocitem" href="../04_direct_intervention_vs_imperfect_implementation/">Direct intervention versus imperfect implementation</a></li><li><a class="tocitem" href="../05_song_sparrow_decision_network/">A real decision network from the zoo</a></li><li><a class="tocitem" href="../06_scenario_analysis_on_benchmark_water/">Scenario analysis on the WATER benchmark</a></li><li><a class="tocitem" href="../07_dynamic_model_roadmap/">Dynamic models and the roadmap</a></li><li><a class="tocitem" href="../08_held_out_penguin_validation/">Held-out ecological prediction: Palmer penguins</a></li><li><a class="tocitem" href="../09_composing_a_monitoring_decision/">Should we survey first? Composing a monitoring decision</a></li><li class="is-active"><a class="tocitem" href>Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol</a><ul class="internal"><li><a class="tocitem" href="#Overview"><span>Overview</span></a></li><li><a class="tocitem" href="#Setup"><span>Setup</span></a></li><li><a class="tocitem" href="#Part-1:-Signed,-delayed-feedback-structure-(CausalLoopDiagrams.jl)"><span>Part 1: Signed, delayed feedback structure (<code>CausalLoopDiagrams.jl</code>)</span></a></li><li><a class="tocitem" href="#Part-2:-Exact-rational-qualitative-evidence-synthesis-influence-diagram"><span>Part 2: Exact-rational qualitative evidence-synthesis influence diagram</span></a></li><li><a class="tocitem" href="#Part-3:-Exact-multi-objective-Pareto-screening-(DecisionAnalysis.jl)"><span>Part 3: Exact multi-objective Pareto screening (<code>DecisionAnalysis.jl</code>)</span></a></li><li><a class="tocitem" href="#Part-4:-Why-mutual-information-does-not-equal-value-of-information"><span>Part 4: Why mutual information does not equal value of information</span></a></li><li><a class="tocitem" href="#Management-takeaways"><span>Management takeaways</span></a></li><li><a class="tocitem" href="#References"><span>References</span></a></li></ul></li></ul></li></ul><div class="docs-version-selector field has-addons"><div class="control"><span class="docs-label button is-static is-size-7">Version</span></div><div class="docs-selector control is-expanded"><div class="select is-fullwidth is-size-7"><select id="documenter-version-selector"></select></div></div></div></nav><div class="docs-main"><header class="docs-navbar"><a class="docs-sidebar-button docs-navbar-link fa-solid fa-bars is-hidden-desktop" id="documenter-sidebar-button" href="#"></a><nav class="breadcrumb"><ul class="is-hidden-mobile"><li><a class="is-disabled">Tutorials</a></li><li class="is-active"><a href>Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol</a></li></ul><ul class="is-hidden-tablet"><li class="is-active"><a href>Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol</a></li></ul></nav><div class="docs-right"><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalBayesianNetworks.jl" title="View the repository on GitHub"><span class="docs-icon fa-brands"></span><span class="docs-label is-hidden-touch">GitHub</span></a><a class="docs-navbar-link" href="https://github.com/ecorecipes/EcologicalBayesianNetworks.jl/blob/main/docs/src/tutorials/10_octopus_crab_evidence_synthesis.md" title="Edit source on GitHub"><span class="docs-icon fa-solid"></span></a><a class="docs-settings-button docs-navbar-link fa-solid fa-gear" id="documenter-settings-button" href="#" title="Settings"></a><a class="docs-article-toggle-button fa-solid fa-chevron-up" id="documenter-article-toggle-button" href="javascript:;" title="Collapse all docstrings"></a></div></header><article class="content" id="documenter-page"><h1 id="Feedback-loops,-qualitative-evidence-synthesis,-and-multi-objective-screening-for-octopus-biocontrol"><a class="docs-heading-anchor" href="#Feedback-loops,-qualitative-evidence-synthesis,-and-multi-objective-screening-for-octopus-biocontrol">Feedback loops, qualitative evidence synthesis, and multi-objective screening for octopus biocontrol</a><a id="Feedback-loops,-qualitative-evidence-synthesis,-and-multi-objective-screening-for-octopus-biocontrol-1"></a><a class="docs-heading-anchor-permalink" href="#Feedback-loops,-qualitative-evidence-synthesis,-and-multi-objective-screening-for-octopus-biocontrol" title="Permalink"></a></h1><p>Simon Frost</p><ul><li><a href="#overview">Overview</a><ul><li><a href="#what-this-is-and-is-not">What this is and is not</a></li></ul></li><li><a href="#setup">Setup</a></li><li><a href="#part-1-signed-delayed-feedback-structure-causalloopdiagramsjl">Part 1: Signed, delayed feedback structure (<code>CausalLoopDiagrams.jl</code>)</a><ul><li><a href="#qualitative-stability-and-press-perturbation-sign-indeterminacy">Qualitative stability and press-perturbation sign indeterminacy</a></li></ul></li><li><a href="#part-2-exact-rational-qualitative-evidence-synthesis-influence-diagram">Part 2: Exact-rational qualitative evidence-synthesis influence diagram</a></li><li><a href="#part-3-exact-multi-objective-pareto-screening-decisionanalysisjl">Part 3: Exact multi-objective Pareto screening (<code>DecisionAnalysis.jl</code>)</a></li><li><a href="#part-4-why-mutual-information-does-not-equal-value-of-information">Part 4: Why mutual information does not equal value of information</a></li><li><a href="#management-takeaways">Management takeaways</a></li><li><a href="#references">References</a></li></ul><h2 id="Overview"><a class="docs-heading-anchor" href="#Overview">Overview</a><a id="Overview-1"></a><a class="docs-heading-anchor-permalink" href="#Overview" title="Permalink"></a></h2><p>Invasive Atlantic blue crabs (<em>Callinectes sapidus</em>) have severely damaged native clam and mussel fisheries across Mediterranean coastal lagoons, prompting proposals such as Emilia-Romagna’s 2026 <strong>Octo-Blu</strong> pilot to release ~150,000 common octopus (<em>Octopus vulgaris</em>) paralarvae alongside artificial dens as a biological control intervention. Yet empirical evidence on <em>O. vulgaris</em> as a crab biocontrol agent is sharply asymmetric: captive consumption trials and sporadic wild sightings confirm that octopuses <em>can</em> eat adult blue crabs (<a href="#ref-Falco2025">Falco et al. 2025</a>; <a href="#ref-Fernandez2025">Fernández et al. 2025</a>), whereas key population-level mechanisms — spatial mismatch with warm brackish lagoons (<a href="#ref-Garside2015">Garside et al. 2015</a>; <a href="#ref-ArechavalaLopez2019">Arechavala-Lopez et al. 2019</a>), sandy-substrate burial and size refuges (<a href="#ref-Livore2025">Livore et al. 2025</a>), open coastal larval supply (<a href="#ref-Marchessaux2023">Marchessaux et al. 2023</a>; <a href="#ref-Shauer2026">Shauer et al. 2026</a>), adult-on-juvenile crab cannibalism (<a href="#ref-Grosholz2021">Grosholz et al. 2021</a>), semelparous Shepherd overcompensation (<a href="#ref-RoaUreta2021">Roa-Ureta et al. 2021</a>; <a href="#ref-Zaragoza2026">Zaragoza et al. 2026</a>), non-target diet shifts toward native fish and bivalves (<a href="#ref-Zaragoza2026">Zaragoza et al. 2026</a>; <a href="#ref-Baba2024">Baba et al. 2024</a>), and octopus aquaculture welfare (<a href="#ref-Powell2022">Powell et al. 2022</a>) — remain poorly quantified in the field.</p><p>This vignette is the first in a six-part assessment series across the <code>ecorecipes</code> ecosystem. Before committing to parametric differential equations or spatial simulations, it asks three foundational screening questions using three composable tools:</p><ol><li><strong>Qualitative feedback structure (<code>CausalLoopDiagrams.jl</code>):</strong> When  predation, cannibalism, shelter competition, and alternative prey  operate simultaneously, does qualitative ecological structure alone  even determine the <em>sign</em> of adding octopuses on juvenile crabs or  native bivalves?</li><li><strong>Exact-rational evidence synthesis (<code>InfluenceDiagrams.jl</code> +  <code>DecisionAnalysis.jl</code>):</strong> Translating the literature’s evidence  hierarchy into an exact <code>Rational{BigInt}</code> influence diagram over  seven candidate interventions (including <code>:no_intervention</code> as  baseline and <code>:nonnative_introduction</code> as a prospective biosecurity  stress test), which options survive exact three-objective Pareto  screening?</li><li><strong>Prediction versus decision relevance  (<code>BayesianNetworkInference.jl</code> + <code>DecisionAnalysis.jl</code>):</strong> Why do  the monitoring variables with the highest <strong>mutual information</strong>  with crab suppression (<code>AdriaticPlanktonTow</code> observing regional  larval openness) often have <strong>zero expected value of sample  information (EVSI)</strong>, whereas variables with lower mutual  information (<code>JuvenileTrapRatio</code>, <code>LagoonSalinityProxy</code>) dominate  the value of pilot monitoring?</li></ol><h3 id="What-this-is-and-is-not"><a class="docs-heading-anchor" href="#What-this-is-and-is-not">What this is and is not</a><a id="What-this-is-and-is-not-1"></a><a class="docs-heading-anchor-permalink" href="#What-this-is-and-is-not" title="Permalink"></a></h3><table><tr><th style="text-align: right">Element</th><th style="text-align: right">Provenance</th><th style="text-align: right">Scope &amp; caveats</th></tr><tr><td style="text-align: right">Captive <em>O. vulgaris</em> feeding capacity (415 g/day adult, 272 g/day subadult soft tissue; 53.9 ± 9.6% soft-tissue share)</td><td style="text-align: right">Published empirical anchor (<a href="#ref-Falco2025">Falco et al. 2025</a>)</td><td style="text-align: right">15 octopuses, 18 °C, salinity 36.5, ad-libitum after 24 h fast; identifies neither field diet share nor a low-density functional response.</td></tr><tr><td style="text-align: right">Wild predation on mature/ovigerous females &amp; coastal home range (8.0 → 2.5 ind/ha; 121.8 m activity radius)</td><td style="text-align: right">Published empirical anchors (<a href="#ref-Fernandez2025">Fernández et al. 2025</a>; <a href="#ref-ArechavalaLopez2019">Arechavala-Lopez et al. 2019</a>)</td><td style="text-align: right">Confirms wild capability and localized reef fidelity, not population-level crab kill rate; PIT loss confounds mortality and emigration.</td></tr><tr><td style="text-align: right">Semelparity (12–20 mo), diet shift near ~11 cm ML, Shepherd stock–recruitment, and welfare risks</td><td style="text-align: right">Published empirical anchors (<a href="#ref-Zaragoza2026">Zaragoza et al. 2026</a>; <a href="#ref-RoaUreta2021">Roa-Ureta et al. 2021</a>; <a href="#ref-Powell2022">Powell et al. 2022</a>)</td><td style="text-align: right">Fecundity (75k–292k oocytes) is not settler count; no published Octo-Blu release-to-settlement survival curve or BACI crab decline exists.</td></tr><tr><td style="text-align: right">Crab juvenile pulses (15 ± 8 m⁻²), Adriatic heterogeneity, Seadrift Hydra rebound (125k → \&lt;10k → 300k), &amp; <span>$\delta^{15}\text{N}$</span> bias (−1.1‰)</td><td style="text-align: right">Published empirical anchors (<a href="#ref-Marchessaux2023">Marchessaux et al. 2023</a>; <a href="#ref-Shauer2026">Shauer et al. 2026</a>; <a href="#ref-Grosholz2021">Grosholz et al. 2021</a>; <a href="#ref-Prado2024">Prado Villegas et al. 2024</a>)</td><td style="text-align: right">Hydra dynamics come from <em>Carcinus maenas</em> and serve as a structural warning; Prado et al.’s fractionation bias warns against naive isotope diet proxies.</td></tr><tr><td style="text-align: right">Comparative habitat/size refuges, MPA biotic resistance, &amp; alternative prey</td><td style="text-align: right">Published comparative context (<a href="#ref-Livore2025">Livore et al. 2025</a>; <a href="#ref-Garside2015">Garside et al. 2015</a>; <a href="#ref-Noe2018">Noè et al. 2018</a>; <a href="#ref-Baba2024">Baba et al. 2024</a>)</td><td style="text-align: right"><em>O. tehuelchus</em>–<em>C. maenas</em> size refuge (~70 mm CW) and mangrove refuges are comparative analogues, not Adriatic parameter measurements.</td></tr><tr><td style="text-align: right">Exact rational CPTs, survey likelihoods, and <code>0–100</code> ecological/welfare utility indices</td><td style="text-align: right"><strong>Illustrative decision model</strong></td><td style="text-align: right">Encodes the qualitative evidence hierarchy transparently in ecological/individual units (no fabricated €/crab prices) to test structural screening and VOI principles.</td></tr></table><h2 id="Setup"><a class="docs-heading-anchor" href="#Setup">Setup</a><a id="Setup-1"></a><a class="docs-heading-anchor-permalink" href="#Setup" title="Permalink"></a></h2><pre><code class="language-julia hljs">ENV[&quot;GKSwstype&quot;] = &quot;100&quot;
+
+using Random
+using Statistics
+using CausalLoopDiagrams
+using EcologicalBayesianNetworks
+using BayesianNetworks
+using BayesianNetworkInference
+using InfluenceDiagrams
+using DecisionAnalysis
+using Plots
+
+gr()</code></pre><pre><code class="nohighlight hljs">Plots.GRBackend()</code></pre><h2 id="Part-1:-Signed,-delayed-feedback-structure-(CausalLoopDiagrams.jl)"><a class="docs-heading-anchor" href="#Part-1:-Signed,-delayed-feedback-structure-(CausalLoopDiagrams.jl)">Part 1: Signed, delayed feedback structure (<code>CausalLoopDiagrams.jl</code>)</a><a id="Part-1:-Signed,-delayed-feedback-structure-(CausalLoopDiagrams.jl)-1"></a><a class="docs-heading-anchor-permalink" href="#Part-1:-Signed,-delayed-feedback-structure-(CausalLoopDiagrams.jl)" title="Permalink"></a></h2><p>We first assemble the qualitative ecological interactions documented in the review as a signed, delayed causal loop diagram over seven state variables:</p><ul><li><strong>Direct predation &amp; prey subsidy:</strong> <code>:OctopusStock</code> suppresses <code>:AdultCrabs</code> and <code>:JuvenileCrabs</code> while benefiting from <code>:AdultCrabs</code> prey (<a href="#ref-Falco2025">Falco et al. 2025</a>; <a href="#ref-Fernandez2025">Fernández et al. 2025</a>).</li><li><strong>Delayed Hydra cannibalism loop:</strong> <code>:AdultCrabs</code> immediately cannibalise <code>:JuvenileCrabs</code> (<code>-</code>), while <code>:JuvenileCrabs</code> mature into <code>:AdultCrabs</code> after a developmental delay (<code>+</code>, delayed) (<a href="#ref-Grosholz2021">Grosholz et al. 2021</a>).</li><li><strong>Delayed reproductive surge:</strong> <code>:AdultCrabs</code> generate a seasonal spawning pulse <code>:CrabRecruitment</code> (<code>+</code>, delayed) that feeds <code>:JuvenileCrabs</code> (<code>+</code>) (<a href="#ref-Marchessaux2023">Marchessaux et al. 2023</a>).</li><li><strong>Delayed Shepherd shelter overcompensation:</strong> <code>:OctopusStock</code> depletes unoccupied <code>:OctopusShelter</code> (<code>-</code>), which regulates subsequent settled <code>:OctopusStock</code> after a cohort lag (<code>+</code>, delayed) (<a href="#ref-RoaUreta2021">Roa-Ureta et al. 2021</a>; <a href="#ref-ArechavalaLopez2019">Arechavala-Lopez et al. 2019</a>).</li><li><strong>Generalist diet shift &amp; non-target grazing:</strong> <code>:OctopusStock</code> feeds on <code>:AlternativePrey</code> (fish and native crustaceans, sustaining octopuses even when crabs decline; Zaragoza et al. (<a href="#ref-Zaragoza2026">2026</a>); Baba et al. (<a href="#ref-Baba2024">2024</a>)) and directly consumes <code>:NativeBivalves</code>, which are simultaneously grazed by both adult and juvenile blue crabs.</li></ul><pre><code class="language-julia hljs">cld = causal_loop_diagram([
+    (:OctopusStock, :AdultCrabs) =&gt; NEGATIVE,
+    (:OctopusStock, :JuvenileCrabs) =&gt; NEGATIVE,
+    (:AdultCrabs, :OctopusStock) =&gt; POSITIVE,
+    (:AdultCrabs, :JuvenileCrabs) =&gt; NEGATIVE,
+    delayed((:AdultCrabs, :CrabRecruitment) =&gt; POSITIVE),
+    (:CrabRecruitment, :JuvenileCrabs) =&gt; POSITIVE,
+    delayed((:JuvenileCrabs, :AdultCrabs) =&gt; POSITIVE),
+    (:OctopusStock, :OctopusShelter) =&gt; NEGATIVE,
+    delayed((:OctopusShelter, :OctopusStock) =&gt; POSITIVE),
+    (:OctopusStock, :AlternativePrey) =&gt; NEGATIVE,
+    (:AlternativePrey, :OctopusStock) =&gt; POSITIVE,
+    (:AdultCrabs, :NativeBivalves) =&gt; NEGATIVE,
+    (:JuvenileCrabs, :NativeBivalves) =&gt; NEGATIVE,
+    (:OctopusStock, :NativeBivalves) =&gt; NEGATIVE,
+])
+
+println(&quot;Factors (&quot;, nfactors(cld), &quot;): &quot;, join(factor_names(cld), &quot;, &quot;))
+println(&quot;Links:   &quot;, nlinks(cld))</code></pre><pre><code class="nohighlight hljs">Factors (7): OctopusStock, AdultCrabs, JuvenileCrabs, CrabRecruitment, OctopusShelter, AlternativePrey, NativeBivalves
+Links:   14</code></pre><pre><code class="language-julia hljs">to_graphviz(cld)</code></pre><p><img src="../10_octopus_crab_evidence_synthesis_files/figure-commonmark/cell-4-output-1.svg" alt/></p><p>Enumerating every elementary feedback cycle recovers all six mechanisms highlighted in the empirical review — one delayed reinforcing loop (crab spawning recruitment) and five balancing loops (four of them delayed):</p><pre><code class="language-julia hljs">ls = loops(cld)
+dls = delayed_loops(cld)
+println(&quot;Total feedback loops: &quot;, length(ls),
+        &quot; (reinforcing = &quot;, count(reinforcing, ls),
+        &quot;, balancing = &quot;, count(balancing, ls),
+        &quot;, delayed = &quot;, length(dls), &quot;)\n&quot;)
+for lp in ls
+    kind = reinforcing(lp) ? &quot;R&quot; : &quot;B&quot;
+    lag  = is_delayed(lp) ? &quot;delayed&quot; : &quot;instant&quot;
+    println(&quot;  [&quot;, kind, &quot;, len=&quot;, loop_length(lp), &quot;, &quot;, lag, &quot;]  &quot;, lp)
+end</code></pre><pre><code class="nohighlight hljs">Total feedback loops: 6 (reinforcing = 1, balancing = 5, delayed = 4)
+
+  [B, len=2, delayed]  AdultCrabs -&gt; JuvenileCrabs -&gt; AdultCrabs (-, balancing, delayed)
+  [B, len=2, instant]  OctopusStock -&gt; AdultCrabs -&gt; OctopusStock (-, balancing, instantaneous)
+  [B, len=2, instant]  OctopusStock -&gt; AlternativePrey -&gt; OctopusStock (-, balancing, instantaneous)
+  [B, len=2, delayed]  OctopusStock -&gt; OctopusShelter -&gt; OctopusStock (-, balancing, delayed)
+  [R, len=3, delayed]  AdultCrabs -&gt; CrabRecruitment -&gt; JuvenileCrabs -&gt; AdultCrabs (+, reinforcing, delayed)
+  [B, len=3, delayed]  OctopusStock -&gt; JuvenileCrabs -&gt; AdultCrabs -&gt; OctopusStock (-, balancing, delayed)</code></pre><p>A three-node motif census shows the recurring structural building blocks — notably coupled predator–prey loops feeding a shared downstream resource (<code>NativeBivalves</code>) and opposed direct versus indirect pathways:</p><pre><code class="language-julia hljs">mc = motif_census([&quot;octopus_biocontrol&quot; =&gt; cld]; size = 3)
+println(&quot;Top 3-node structural motifs (out of &quot;, length(mc), &quot; distinct connected patterns):&quot;)
+for row in mc[1:min(6, length(mc))]
+    println(&quot;  &quot;, row)
+end</code></pre><pre><code class="nohighlight hljs">Top 3-node structural motifs (out of 10 distinct connected patterns):
+  3: A+&gt;B B-&gt;A B-&gt;C  in 1 diagram, 4 times
+  3: A+&gt;B B-&gt;A B-&gt;C C+&gt;B  in 1 diagram, 3 times
+  3: A+&gt;B A-&gt;C B-&gt;A B-&gt;C  in 1 diagram, 2 times
+  3: A+&gt;B A+&gt;C B-&gt;A  in 1 diagram, 1 time
+  3: A+&gt;B A-&gt;C  in 1 diagram, 1 time
+  3: A+&gt;B A-&gt;C B+&gt;C C+&gt;A  in 1 diagram, 1 time</code></pre><h3 id="Qualitative-stability-and-press-perturbation-sign-indeterminacy"><a class="docs-heading-anchor" href="#Qualitative-stability-and-press-perturbation-sign-indeterminacy">Qualitative stability and press-perturbation sign indeterminacy</a><a id="Qualitative-stability-and-press-perturbation-sign-indeterminacy-1"></a><a class="docs-heading-anchor-permalink" href="#Qualitative-stability-and-press-perturbation-sign-indeterminacy" title="Permalink"></a></h3><p>Does the signed feedback graph alone tell a manager whether enhancing <code>:OctopusStock</code> (or mechanically suppressing <code>:AdultCrabs</code>) will decrease <code>:JuvenileCrabs</code> and increase <code>:NativeBivalves</code>? We test this with <code>quasi_sign_stability</code> and <code>press_sign_determinacy</code> across 4,000 random negative-self-regulated interaction matrices compatible with the CLD sign pattern:</p><pre><code class="language-julia hljs">rng = Xoshiro(20261128)
+qss = quasi_sign_stability(rng, cld; samples = 4000)
+psd = press_sign_determinacy(rng, cld; samples = 4000)
+
+println(&quot;Quasi sign stability: &quot;, round(qss.fraction; digits = 3),
+        &quot; ± &quot;, round(qss.se; digits = 3),
+        &quot;  (press sample stability: &quot;, round(psd.stable; digits = 3), &quot;)\n&quot;)
+
+println(rpad(&quot;Response variable&quot;, 19),
+        rpad(&quot;Press +OctopusStock&quot;, 26),
+        &quot;Press +AdultCrabs (negate for trapping)&quot;)
+println(&quot;-&quot;^78)
+for (i, lbl) in enumerate(psd.labels)
+    s_o = psd.sign[i, 1] &gt; 0 ? &quot;+&quot; : (psd.sign[i, 1] &lt; 0 ? &quot;-&quot; : &quot;0&quot;)
+    s_a = psd.sign[i, 2] &gt; 0 ? &quot;+&quot; : (psd.sign[i, 2] &lt; 0 ? &quot;-&quot; : &quot;0&quot;)
+    col_o = rpad(string(s_o, &quot;  (det = &quot;, round(psd.determinacy[i, 1]; digits = 3), &quot;)&quot;), 26)
+    col_a = string(s_a, &quot;  (det = &quot;, round(psd.determinacy[i, 2]; digits = 3), &quot;)&quot;)
+    println(rpad(lbl, 19), col_o, col_a)
+end</code></pre><pre><code class="nohighlight hljs">Quasi sign stability: 0.77 ± 0.007  (press sample stability: 0.782)
+
+Response variable  Press +OctopusStock       Press +AdultCrabs (negate for trapping)
+------------------------------------------------------------------------------
+OctopusStock       +  (det = 0.916)          +  (det = 1.0)
+AdultCrabs         -  (det = 1.0)            +  (det = 1.0)
+JuvenileCrabs      -  (det = 0.734)          -  (det = 0.741)
+CrabRecruitment    -  (det = 1.0)            +  (det = 1.0)
+OctopusShelter     -  (det = 0.916)          -  (det = 1.0)
+AlternativePrey    -  (det = 0.916)          -  (det = 1.0)
+NativeBivalves     +  (det = 0.693)          -  (det = 0.702)</code></pre><p>The qualitative matrix result makes the empirical problem concrete:</p><ul><li>Almost <strong>23%</strong> of parameterisations compatible with the signed arrows are locally unstable because of the reinforcing crab-recruitment cycle coupled to cannibalism.</li><li>Among stable communities, a positive press on <code>:OctopusStock</code> lowers <code>:AdultCrabs</code> unambiguously (<code>determinacy = 1.000</code>), <strong>but fails to determine the sign of <code>:JuvenileCrabs</code> (<code>determinacy = 0.734</code>; 26.6% sign flips) or <code>:NativeBivalves</code> (<code>determinacy = 0.693</code>; 30.7% net bivalve-loss flips!)</strong>.</li><li>Pressing <code>:AdultCrabs</code> negatively (adult-biased trapping) shows the same qualitative indeterminacy on <code>:JuvenileCrabs</code> (<code>0.741</code>) and <code>:NativeBivalves</code> (<code>0.702</code>), directly reflecting the Seadrift Hydra rebound (<a href="#ref-Grosholz2021">Grosholz et al. 2021</a>).</li></ul><p>Qualitative causal arrows alone cannot sign the net conservation outcome of octopus biocontrol; we need an explicit probabilistic decision model.</p><h2 id="Part-2:-Exact-rational-qualitative-evidence-synthesis-influence-diagram"><a class="docs-heading-anchor" href="#Part-2:-Exact-rational-qualitative-evidence-synthesis-influence-diagram">Part 2: Exact-rational qualitative evidence-synthesis influence diagram</a><a id="Part-2:-Exact-rational-qualitative-evidence-synthesis-influence-diagram-1"></a><a class="docs-heading-anchor-permalink" href="#Part-2:-Exact-rational-qualitative-evidence-synthesis-influence-diagram" title="Permalink"></a></h2><p>We now construct an exact-rational (<code>Rational{Int}</code> / <code>Rational{BigInt}</code>) influence diagram in <code>InfluenceDiagrams.jl</code> encoding four binary ecological uncertainties, five candidate monitoring signals, seven management options, two ecological consequence nodes, and three explicit conservation/welfare objectives:</p><ul><li><strong>Latent ecological states</strong> (priors reflecting the review’s evidence asymmetry):<ol><li><code>:HabitatOverlap</code> (<code>:low</code> = 11/20, <code>:high</code> = 9/20) — whether crabs  and octopuses co-occur rather than crabs sheltering in warm  brackish lagoons or sandy refuges (<a href="#ref-Garside2015">Garside et al.  2015</a>; <a href="#ref-Livore2025">Livore et  al. 2025</a>;  <a href="#ref-ArechavalaLopez2019">Arechavala-Lopez et al.  2019</a>).</li><li><code>:RecruitmentOpenness</code> (<code>:closed</code> = 3/10, <code>:open</code> = 7/10) —  whether coastal Adriatic larval advection continuously replenishes  local sites (<a href="#ref-Marchessaux2023">Marchessaux et al. 2023</a>;  <a href="#ref-Shauer2026">Shauer et al.  2026</a>).</li><li><code>:HydraRisk</code> (<code>:weak</code> = 1/2, <code>:strong</code> = 1/2) — strength of  adult-on-juvenile cannibalism driving trapping rebounds (<a href="#ref-Grosholz2021">Grosholz  et al. 2021</a>).</li><li><code>:OctopusEstablishment</code> (<code>:low</code> = 7/10, <code>:high</code> = 3/10) — whether  shelter addition or paralarval stocking yields sustained benthic  settlement rather than dissipating under Shepherd overcompensation  (<a href="#ref-RoaUreta2021">Roa-Ureta et al.  2021</a>; <a href="#ref-Zaragoza2026">Zaragoza et  al. 2026</a>).</li></ol></li><li><strong>Five monitoring signals</strong> (noisy children of the latent states):<ul><li><code>:LagoonSalinityProxy</code> <span>$\leftarrow$</span> <code>:HabitatOverlap</code> (80% accuracy),</li><li><code>:AdriaticPlanktonTow</code> <span>$\leftarrow$</span> <code>:RecruitmentOpenness</code> (90% accuracy),</li><li><code>:JuvenileTrapRatio</code> <span>$\leftarrow$</span> <code>:HydraRisk</code> (80% accuracy),</li><li><code>:DenPitSurvey</code> <span>$\leftarrow$</span> <code>:OctopusEstablishment</code> (80% accuracy, mirroring Arechavala-Lopez et al. (<a href="#ref-ArechavalaLopez2019">2019</a>) PIT-tag retention monitoring),</li><li><code>:IsotopeDietProxy</code> <span>$\leftarrow$</span> <code>(:HabitatOverlap, :OctopusEstablishment)</code> (heavily compressed sensitivity reflecting Prado Villegas et al. (<a href="#ref-Prado2024">2024</a>)’s <span>$-1.1‰$</span> <span>$\delta^{15}\text{N}$</span> fractionation bias).</li></ul></li><li><strong>Seven management actions</strong> (explicit <code>:no_intervention</code> baseline plus a prospective <code>:nonnative_introduction</code> biosecurity stress test): <code>[:no_intervention, :native_mpa_protection, :artificial_dens, :octo_blu_stocking, :targeted_trapping, :integrated_mpa_trapping, :nonnative_introduction]</code>.</li><li><strong>Three ecological/welfare utility nodes</strong> (all on <code>0–100</code> non-monetary scales):<ol><li><code>:BivalvePreservation(CrabControl, NonTargetImpact)</code> — preserved  native clam/mussel bed index,</li><li><code>:NativeIntegrity(NonTargetImpact, Management)</code> — native coastal  food-web integrity (<a href="#ref-Noe2018">Noè et al.  2018</a>; <a href="#ref-Baba2024">Baba et al.  2024</a>),</li><li><code>:WelfareAndEffort(Management)</code> — inverted aquaculture welfare and  sustained effort burden (<a href="#ref-Powell2022">Powell et  al. 2022</a>).</li></ol></li></ul><pre><code class="language-julia hljs">actions = [:no_intervention, :native_mpa_protection, :artificial_dens,
+           :octo_blu_stocking, :targeted_trapping, :integrated_mpa_trapping,
+           :nonnative_introduction]
+
+id_syn = influence_diagram(
+    :HabitatOverlap =&gt; [:low, :high],
+    :RecruitmentOpenness =&gt; [:closed, :open],
+    :HydraRisk =&gt; [:weak, :strong],
+    :OctopusEstablishment =&gt; [:low, :high],
+    :LagoonSalinityProxy =&gt; [:low, :high],
+    :AdriaticPlanktonTow =&gt; [:closed, :open],
+    :JuvenileTrapRatio =&gt; [:weak, :strong],
+    :DenPitSurvey =&gt; [:low, :high],
+    :IsotopeDietProxy =&gt; [:low, :high],
+    :Management =&gt; actions,
+    :CrabControl =&gt; [:rebound, :unchanged, :moderate, :strong],
+    :NonTargetImpact =&gt; [:low, :moderate, :severe];
+    mechanisms = [
+        :HabitatOverlap =&gt; Symbol[],
+        :RecruitmentOpenness =&gt; Symbol[],
+        :HydraRisk =&gt; Symbol[],
+        :OctopusEstablishment =&gt; Symbol[],
+        :LagoonSalinityProxy =&gt; :HabitatOverlap,
+        :AdriaticPlanktonTow =&gt; :RecruitmentOpenness,
+        :JuvenileTrapRatio =&gt; :HydraRisk,
+        :DenPitSurvey =&gt; :OctopusEstablishment,
+        :IsotopeDietProxy =&gt; (:HabitatOverlap, :OctopusEstablishment),
+        :CrabControl =&gt; (:Management, :HabitatOverlap, :RecruitmentOpenness,
+                         :HydraRisk, :OctopusEstablishment),
+        :NonTargetImpact =&gt; (:Management, :HabitatOverlap, :OctopusEstablishment),
+    ],
+    decisions = [:Management =&gt; [:LagoonSalinityProxy, :AdriaticPlanktonTow,
+                                 :JuvenileTrapRatio, :DenPitSurvey, :IsotopeDietProxy]],
+    utilities = [
+        :BivalvePreservation =&gt; (:CrabControl, :NonTargetImpact),
+        :NativeIntegrity =&gt; (:NonTargetImpact, :Management),
+        :WelfareAndEffort =&gt; :Management,
+    ],
+)
+
+validate(id_syn)
+to_graphviz(id_syn; states = false)</code></pre><p><img src="../10_octopus_crab_evidence_synthesis_files/figure-commonmark/cell-8-output-1.svg" alt/></p><p>We now bind exact <code>Rational{Int}</code> conditional probability tables and ecological utility tables. Notice that open coastal recruitment (<code>op == 2</code>) shifts <code>:CrabControl</code> downward across every local intervention — capturing the regional larval supply bottleneck — while <code>:HydraRisk</code> sharply determines whether <code>:targeted_trapping</code> suppresses crabs or triggers a juvenile rebound, and <code>:HabitatOverlap</code> governs whether coastal octopus protection and augmentation can reach lagoonal crabs:</p><pre><code class="language-julia hljs">p_overlap = Rational{Int}[11//20, 9//20]
+p_open    = Rational{Int}[3//10, 7//10]
+p_hydra   = Rational{Int}[1//2, 1//2]
+p_estab   = Rational{Int}[7//10, 3//10]
+
+cpt_salinity = Rational{Int}[4//5 1//5; 1//5 4//5]
+cpt_plankton = Rational{Int}[9//10 1//10; 1//10 9//10]
+cpt_juvtrap  = Rational{Int}[4//5 1//5; 1//5 4//5]
+cpt_denpit   = Rational{Int}[4//5 1//5; 1//5 4//5]
+
+cpt_isotope = Array{Rational{Int}}(undef, 2, 2, 2)
+for ov in 1:2, es in 1:2
+    p_hi = (ov == 2 &amp;&amp; es == 2) ? 11//20 :
+           (ov == 2 || es == 2) ? 9//20 : 7//20
+    cpt_isotope[ov, es, 1] = 1 - p_hi
+    cpt_isotope[ov, es, 2] = p_hi
+end
+
+# CrabControl CPT: (Management=7, Overlap=2, Openness=2, Hydra=2, Estab=2, Outcome=4)
+# Outcomes: [:rebound, :unchanged, :moderate, :strong]
+cpt_crab = Array{Rational{Int}}(undef, 7, 2, 2, 2, 2, 4)
+for (ai, act) in enumerate(actions), ov in 1:2, op in 1:2, hy in 1:2, es in 1:2
+    dist = if act == :no_intervention
+        op == 2 ? Rational{Int}[1//20, 9//10, 1//20, 0//1] :
+                  Rational{Int}[0//1, 2//5, 1//2, 1//10]
+    elseif act == :native_mpa_protection
+        if ov == 2
+            op == 2 ? Rational{Int}[0//1, 7//20, 1//2, 3//20] :
+                      Rational{Int}[0//1, 1//20, 1//4, 7//10]
+        else
+            op == 2 ? Rational{Int}[0//1, 17//20, 3//20, 0//1] :
+                      Rational{Int}[0//1, 1//2, 2//5, 1//10]
+        end
+    elseif act == :artificial_dens
+        if ov == 2 &amp;&amp; es == 2
+            op == 2 ? Rational{Int}[0//1, 1//4, 9//20, 3//10] :
+                      Rational{Int}[0//1, 0//1, 1//5, 4//5]
+        elseif ov == 2
+            op == 2 ? Rational{Int}[0//1, 13//20, 1//4, 1//10] :
+                      Rational{Int}[0//1, 1//5, 1//2, 3//10]
+        else
+            op == 2 ? Rational{Int}[0//1, 17//20, 1//10, 1//20] :
+                      Rational{Int}[0//1, 9//20, 9//20, 1//10]
+        end
+    elseif act == :octo_blu_stocking
+        if ov == 2 &amp;&amp; es == 2
+            op == 2 ? Rational{Int}[0//1, 1//10, 2//5, 1//2] :
+                      Rational{Int}[0//1, 0//1, 1//10, 9//10]
+        elseif ov == 2 &amp;&amp; es == 1
+            op == 2 ? Rational{Int}[0//1, 3//4, 1//5, 1//20] :
+                      Rational{Int}[0//1, 3//10, 1//2, 1//5]
+        else
+            op == 2 ? Rational{Int}[0//1, 17//20, 1//10, 1//20] :
+                      Rational{Int}[0//1, 9//20, 9//20, 1//10]
+        end
+    elseif act == :targeted_trapping
+        if hy == 2
+            op == 2 ? Rational{Int}[3//5, 7//20, 1//20, 0//1] :
+                      Rational{Int}[9//20, 3//10, 1//5, 1//20]
+        else
+            op == 2 ? Rational{Int}[0//1, 3//10, 1//2, 1//5] :
+                      Rational{Int}[0//1, 1//20, 1//5, 3//4]
+        end
+    elseif act == :integrated_mpa_trapping
+        if hy == 2
+            if ov == 2
+                op == 2 ? Rational{Int}[1//20, 7//20, 9//20, 3//20] :
+                          Rational{Int}[0//1, 1//20, 3//10, 13//20]
+            else
+                op == 2 ? Rational{Int}[1//5, 11//20, 1//5, 1//20] :
+                          Rational{Int}[1//10, 3//10, 9//20, 3//20]
+            end
+        else
+            if ov == 2
+                op == 2 ? Rational{Int}[0//1, 1//5, 1//2, 3//10] :
+                          Rational{Int}[0//1, 0//1, 3//20, 17//20]
+            else
+                op == 2 ? Rational{Int}[0//1, 1//4, 1//2, 1//4] :
+                          Rational{Int}[0//1, 1//20, 3//20, 4//5]
+            end
+        end
+    else # :nonnative_introduction (unproven efficacy, severe biosecurity hazard)
+        if ov == 2 &amp;&amp; es == 2
+            op == 2 ? Rational{Int}[1//20, 1//2, 3//10, 3//20] :
+                      Rational{Int}[0//1, 1//5, 9//20, 7//20]
+        else
+            op == 2 ? Rational{Int}[1//20, 4//5, 1//10, 1//20] :
+                      Rational{Int}[1//20, 11//20, 3//10, 1//10]
+        end
+    end
+    cpt_crab[ai, ov, op, hy, es, :] .= dist
+end
+
+cpt_nontarget = Array{Rational{Int}}(undef, 7, 2, 2, 3)
+for (ai, act) in enumerate(actions), ov in 1:2, es in 1:2
+    dist = if act == :no_intervention
+        Rational{Int}[9//10, 1//10, 0//1]
+    elseif act == :native_mpa_protection
+        Rational{Int}[4//5, 1//5, 0//1]
+    elseif act == :artificial_dens
+        es == 2 ? Rational{Int}[11//20, 7//20, 1//10] : Rational{Int}[7//10, 1//4, 1//20]
+    elseif act == :octo_blu_stocking
+        es == 2 ? Rational{Int}[9//20, 2//5, 3//20] : Rational{Int}[3//5, 3//10, 1//10]
+    elseif act == :targeted_trapping
+        Rational{Int}[4//5, 3//20, 1//20]
+    elseif act == :integrated_mpa_trapping
+        Rational{Int}[7//10, 1//4, 1//20]
+    else # :nonnative_introduction
+        es == 2 ? Rational{Int}[1//20, 1//5, 3//4] : Rational{Int}[1//5, 3//10, 1//2]
+    end
+    cpt_nontarget[ai, ov, es, :] .= dist
+end
+
+u_bivalve = Rational{Int}[
+     5//1   2//1   0//1;
+    32//1  22//1  10//1;
+    74//1  58//1  35//1;
+   100//1  82//1  50//1;
+]
+
+u_integrity = Rational{Int}[
+    75//1  95//1  80//1  68//1  74//1  84//1  22//1;
+    55//1  78//1  60//1  48//1  54//1  66//1  10//1;
+    30//1  50//1  35//1  22//1  28//1  40//1   0//1;
+]
+
+u_welfare = Rational{Int}[100//1, 86//1, 74//1, 44//1, 66//1, 50//1, 12//1]
+
+m_base = bind_cpt(InfluenceDiagramModel(id_syn), [
+    :HabitatOverlap =&gt; p_overlap,
+    :RecruitmentOpenness =&gt; p_open,
+    :HydraRisk =&gt; p_hydra,
+    :OctopusEstablishment =&gt; p_estab,
+    :LagoonSalinityProxy =&gt; cpt_salinity,
+    :AdriaticPlanktonTow =&gt; cpt_plankton,
+    :JuvenileTrapRatio =&gt; cpt_juvtrap,
+    :DenPitSurvey =&gt; cpt_denpit,
+    :IsotopeDietProxy =&gt; cpt_isotope,
+    :CrabControl =&gt; cpt_crab,
+    :NonTargetImpact =&gt; cpt_nontarget,
+])
+
+m_raw = bind_utility(m_base, [
+    :BivalvePreservation =&gt; u_bivalve,
+    :NativeIntegrity =&gt; u_integrity,
+    :WelfareAndEffort =&gt; u_welfare,
+])
+
+# Shellfish-priority composite utility: 75% BivalvePreservation, 15% NativeIntegrity, 10% WelfareAndEffort
+m_weighted = bind_utility(m_base, [
+    :BivalvePreservation =&gt; (15//20) .* u_bivalve,
+    :NativeIntegrity     =&gt; (3//20)  .* u_integrity,
+    :WelfareAndEffort    =&gt; (2//20)  .* u_welfare,
+])
+nothing</code></pre><h2 id="Part-3:-Exact-multi-objective-Pareto-screening-(DecisionAnalysis.jl)"><a class="docs-heading-anchor" href="#Part-3:-Exact-multi-objective-Pareto-screening-(DecisionAnalysis.jl)">Part 3: Exact multi-objective Pareto screening (<code>DecisionAnalysis.jl</code>)</a><a id="Part-3:-Exact-multi-objective-Pareto-screening-(DecisionAnalysis.jl)-1"></a><a class="docs-heading-anchor-permalink" href="#Part-3:-Exact-multi-objective-Pareto-screening-(DecisionAnalysis.jl)" title="Permalink"></a></h2><p>Calling <code>DecisionAnalysis.normal_form</code> on the influence diagram runs exact <code>Rational{BigInt}</code> variable elimination to produce both the multi-objective payoff tables (<code>nf_raw.objectives</code>) and the single-decision composite problem (<code>nf_w.problem</code>) alongside the exact monitoring <code>Experiment</code> (<code>nf_w.experiment</code>):</p><pre><code class="language-julia hljs">state_vars = [:HabitatOverlap, :RecruitmentOpenness, :HydraRisk, :OctopusEstablishment]
+nf_raw = normal_form(m_raw; states = state_vars, multi_objective = true,
+                     baseline = :no_intervention)
+nf_w   = normal_form(m_weighted; states = state_vars, multi_objective = true,
+                     baseline = :no_intervention)
+
+println(&quot;Payoff scalar type:  &quot;, eltype(nf_raw.problem.payoff.Q))
+pf = decide(nf_raw.objectives, nf_raw.problem.belief, ParetoFront())
+println(&quot;Exact Pareto front:  &quot;, pf.chosen)
+println(&quot;Dominated options:   &quot;, setdiff(actions, pf.chosen), &quot;\n&quot;)
+
+eu_biv = decide(DecisionProblem(nf_raw.objectives.BivalvePreservation, nf_raw.problem.belief),
+                MaxExpectedUtility()).scores
+eu_int = decide(DecisionProblem(nf_raw.objectives.NativeIntegrity, nf_raw.problem.belief),
+                MaxExpectedUtility()).scores
+eu_wel = decide(DecisionProblem(nf_raw.objectives.WelfareAndEffort, nf_raw.problem.belief),
+                MaxExpectedUtility()).scores
+eu_tot = decide(nf_w.problem, MaxExpectedUtility()).scores
+
+println(rpad(&quot;Action&quot;, 26), rpad(&quot;Bivalve&quot;, 10), rpad(&quot;Integrity&quot;, 11),
+        rpad(&quot;Welfare&quot;, 10), rpad(&quot;Composite&quot;, 11), &quot;Pareto?&quot;)
+println(&quot;-&quot;^76)
+for (i, a) in enumerate(actions)
+    println(rpad(String(a), 26),
+            rpad(round(Float64(eu_biv[i]); digits = 2), 10),
+            rpad(round(Float64(eu_int[i]); digits = 2), 11),
+            rpad(round(Float64(eu_wel[i]); digits = 2), 10),
+            rpad(round(Float64(eu_tot[i]); digits = 2), 11),
+            a in pf.chosen ? &quot;yes&quot; : &quot;no&quot;)
+end</code></pre><pre><code class="nohighlight hljs">Payoff scalar type:  Rational{BigInt}
+Exact Pareto front:  [:no_intervention, :native_mpa_protection, :integrated_mpa_trapping]
+Dominated options:   [:artificial_dens, :octo_blu_stocking, :targeted_trapping, :nonnative_introduction]
+
+Action                    Bivalve   Integrity  Welfare   Composite  Pareto?
+----------------------------------------------------------------------------
+no_intervention           39.75     73.0       100.0     50.77      yes
+native_mpa_protection     53.36     91.6       86.0      62.36      yes
+artificial_dens           47.52     71.47      74.0      53.76      no
+octo_blu_stocking         44.7      56.11      44.0      46.34      no
+targeted_trapping         45.02     68.7       66.0      50.67      no
+integrated_mpa_trapping   61.42     77.3       50.0      62.66      yes
+nonnative_introduction    25.63     6.11       12.0      21.34      no</code></pre><p>Three exact screening conclusions emerge immediately:</p><ol><li><strong><code>:nonnative_introduction</code> is strictly Pareto-dominated even by  <code>:no_intervention</code>:</strong> it scores worse on bivalve preservation  (<code>25.63</code> vs. <code>39.75</code>), native ecosystem integrity (<code>6.11</code>  vs. <code>73.00</code>), and welfare/biosecurity burden (<code>12.00</code> vs. <code>100.00</code>).</li><li><strong>Stand-alone <code>:artificial_dens</code>, <code>:octo_blu_stocking</code>, and  <code>:targeted_trapping</code> are Pareto-dominated on prior expectations:</strong>  <code>:native_mpa_protection</code> strictly beats all three on bivalves,  integrity, and welfare simultaneously once habitat mismatch,  unproven paralarval survival, and Hydra trapping risk are weighted  honestly.</li><li><strong>Only three actions form the exact three-objective frontier:</strong>  <code>:no_intervention</code> (maximum welfare/effort score),  <code>:native_mpa_protection</code> (highest native integrity), and  <code>:integrated_mpa_trapping</code> (highest expected bivalve preservation  and narrow leader on the shellfish-priority composite index: <code>62.66</code>  vs. <code>62.36</code>).</li></ol><h2 id="Part-4:-Why-mutual-information-does-not-equal-value-of-information"><a class="docs-heading-anchor" href="#Part-4:-Why-mutual-information-does-not-equal-value-of-information">Part 4: Why mutual information does not equal value of information</a><a id="Part-4:-Why-mutual-information-does-not-equal-value-of-information-1"></a><a class="docs-heading-anchor-permalink" href="#Part-4:-Why-mutual-information-does-not-equal-value-of-information" title="Permalink"></a></h2><p>In ecological Bayesian-network practice, managers often rank monitoring targets by <strong>mutual information</strong> <code>I(Target; Variable)</code> — how strongly a node reduces entropy in the ecological outcome (<code>:CrabControl</code>). Yet an uncertainty only has positive <strong>value of information (<code>evppi</code> / <code>evsi</code>)</strong> if learning it can <em>change the optimal management action</em>.</p><p>We compare <code>BayesianNetworkInference.mutual_information</code> (computed under the prior-optimal action <code>:integrated_mpa_trapping</code>) directly against exact <code>Rational{BigInt}</code> <code>evppi</code> for each latent ecological factor and exact <code>evsi</code> for each individual monitoring signal:</p><pre><code class="language-julia hljs">val_evpi = evpi(nf_w.problem)
+println(&quot;Exact EVPI (composite utility): &quot;,
+        round(Float64(val_evpi); digits = 4), &quot;  (exact = &quot;, val_evpi, &quot;)\n&quot;)
+
+st_labels = state_labels(nf_w.problem)
+parts = [split(String(s), &quot;_&quot;) for s in st_labels]
+bm_opt = instantiate(fix_decision(m_weighted, :Management =&gt; :integrated_mpa_trapping))
+
+println(&quot;Latent ecological factors: Mutual Information vs. Exact EVPPI&quot;)
+println(rpad(&quot;Factor&quot;, 24), rpad(&quot;MI(CrabControl) [bits]&quot;, 25), &quot;Exact EVPPI&quot;)
+println(&quot;-&quot;^62)
+for (k, vname) in enumerate(state_vars)
+    partition = [Symbol(ps[k]) for ps in parts]
+    v_evppi = evppi(nf_w.problem, partition)
+    mi_val  = mutual_information(bm_opt, vname, :CrabControl)
+    println(rpad(String(vname), 24),
+            rpad(round(mi_val; digits = 4), 25),
+            round(Float64(v_evppi); digits = 3))
+end</code></pre><pre><code class="nohighlight hljs">Exact EVPI (composite utility): 4.5214  (exact = 723417//160000)
+
+Latent ecological factors: Mutual Information vs. Exact EVPPI
+Factor                  MI(CrabControl) [bits]   Exact EVPPI
+--------------------------------------------------------------
+HabitatOverlap          0.0412                   2.489
+RecruitmentOpenness     0.1263                   0.0
+HydraRisk               0.127                    3.937
+OctopusEstablishment    0.0                      0.0</code></pre><pre><code class="language-julia hljs">obs_nodes = [:LagoonSalinityProxy, :AdriaticPlanktonTow, :JuvenileTrapRatio,
+             :DenPitSurvey, :IsotopeDietProxy]
+
+evsi_vals = Float64[]
+mi_vals   = Float64[]
+
+println(&quot;Monitoring signals: Mutual Information vs. Exact EVSI&quot;)
+println(rpad(&quot;Monitoring signal&quot;, 24), rpad(&quot;MI(CrabControl) [bits]&quot;, 25), &quot;Exact EVSI&quot;)
+println(&quot;-&quot;^62)
+for obs in obs_nodes
+    m_one = m_weighted
+    for inf in obs_nodes
+        inf == obs &amp;&amp; continue
+        m_one = without_information(m_one, :Management, inf)
+    end
+    nf_one = normal_form(m_one; states = state_vars, baseline = :no_intervention)
+    v_evsi = Float64(evsi(nf_one.problem, nf_one.experiment))
+    mi_val = mutual_information(bm_opt, obs, :CrabControl)
+    push!(evsi_vals, v_evsi)
+    push!(mi_vals, mi_val)
+    println(rpad(String(obs), 24),
+            rpad(round(mi_val; digits = 4), 25),
+            round(v_evsi; digits = 3))
+end
+
+evsi_all = evsi(nf_w.problem, nf_w.experiment)
+eu_opt_id = optimize(m_weighted).expected_utility
+eu_prior_id = maximum(expected_utility(m_weighted, :Management =&gt; a) for a in actions)
+println(&quot;\nJoint 5-signal exact EVSI:              &quot;, round(Float64(evsi_all); digits = 6))
+println(&quot;InfluenceDiagrams optimize - prior EU:  &quot;, round(Float64(eu_opt_id - eu_prior_id); digits = 6))
+println(&quot;Exact cross-package agreement (&lt;1e-12): &quot;,
+        isapprox(Float64(evsi_all), Float64(eu_opt_id - eu_prior_id); atol = 1e-12))</code></pre><pre><code class="nohighlight hljs">Monitoring signals: Mutual Information vs. Exact EVSI
+Monitoring signal       MI(CrabControl) [bits]   Exact EVSI
+--------------------------------------------------------------
+LagoonSalinityProxy     0.0142                   1.433
+AdriaticPlanktonTow     0.0756                   0.0
+JuvenileTrapRatio       0.0408                   2.302
+DenPitSurvey            0.0                      0.0
+IsotopeDietProxy        0.0004                   0.134
+
+Joint 5-signal exact EVSI:              2.332641
+InfluenceDiagrams optimize - prior EU:  2.332641
+Exact cross-package agreement (&lt;1e-12): true</code></pre><pre><code class="language-julia hljs">short_obs = [&quot;Salinity\n(Overlap)&quot;, &quot;Plankton tow\n(Openness)&quot;,
+             &quot;Juv. trap ratio\n(Hydra risk)&quot;, &quot;Den PIT survey\n(Estab.)&quot;,
+             &quot;δ15N isotope\n(Biased)&quot;]
+
+p_voi = scatter(mi_vals, evsi_vals;
+                ms = 10, color = [:steelblue, :crimson, :teal, :gray55, :darkorange],
+                legend = false,
+                xlabel = &quot;Mutual information with CrabControl (bits)&quot;,
+                ylabel = &quot;Exact EVSI (composite utility units)&quot;,
+                title = &quot;Prediction (MI) vs. decision value (EVSI)&quot;,
+                xlims = (-0.008, maximum(mi_vals) * 1.28),
+                ylims = (-0.25, maximum(evsi_vals) * 1.18))
+offsets = [(0.003, 0.14), (-0.014, 0.16), (0.003, -0.18), (0.003, -0.15), (0.003, 0.15)]
+for i in eachindex(short_obs)
+    annotate!(p_voi, mi_vals[i] + offsets[i][1], evsi_vals[i] + offsets[i][2],
+              text(short_obs[i], 7, :left))
+end
+
+biv_f = Float64.(eu_biv)
+int_f = Float64.(eu_int)
+wel_f = Float64.(eu_wel)
+in_pf = [a in pf.chosen for a in actions]
+
+p_pf = scatter(biv_f[.!in_pf], int_f[.!in_pf];
+               zcolor = wel_f[.!in_pf], clims = (0, 100), c = :viridis,
+               ms = 8, marker = :circle, label = &quot;Pareto-dominated&quot;,
+               xlabel = &quot;Expected BivalvePreservation (0–100)&quot;,
+               ylabel = &quot;Expected NativeIntegrity (0–100)&quot;,
+               title = &quot;Exact 3-objective screening (colour = Welfare)&quot;,
+               colorbar_title = &quot;Welfare&quot;,
+               xlims = (18, 72), ylims = (0, 104), legend = :bottomright)
+scatter!(p_pf, biv_f[in_pf], int_f[in_pf];
+         zcolor = wel_f[in_pf], clims = (0, 100), c = :viridis,
+         ms = 11, marker = :diamond, markerstrokewidth = 2, markerstrokecolor = :black,
+         label = &quot;Exact Pareto front&quot;)
+lbl_dx = [0.0, -3.5, 0.0, 0.0, 0.0, -4.5, 2.5]
+lbl_dy = [5.0, 4.5, 4.8, -5.8, -5.8, 5.2, 5.5]
+for (i, a) in enumerate(actions)
+    annotate!(p_pf, biv_f[i] + lbl_dx[i], int_f[i] + lbl_dy[i],
+              text(String(a), 7, :center))
+end
+
+plot(p_voi, p_pf; layout = (1, 2), size = (980, 410), left_margin = 5Plots.mm,
+     bottom_margin = 7Plots.mm)</code></pre><p><img src="../10_octopus_crab_evidence_synthesis_files/figure-commonmark/cell-13-output-1.svg" alt/></p><p>The left panel illustrates a classic decision-theoretic pitfall in ecological monitoring:</p><ul><li><strong><code>AdriaticPlanktonTow</code></strong> (90% accurate measure of regional <code>:RecruitmentOpenness</code>) has the <strong>highest mutual information</strong> with <code>:CrabControl</code> (<code>0.0756 bits</code> — nearly twice <code>JuvenileTrapRatio</code> and over five times <code>LagoonSalinityProxy</code>), yet <strong>exact EVSI = <code>0.000</code></strong>. Regional larval supply strongly predicts <em>how severe</em> the crab outbreak will be, without changing <em>which</em> local action is best on its own.</li><li><strong><code>JuvenileTrapRatio</code></strong> (<code>HydraRisk</code>, <code>EVSI = 2.302</code>) and <strong><code>LagoonSalinityProxy</code></strong> (<code>HabitatOverlap</code>, <code>EVSI = 1.433</code>) dominate the value of pre-deployment monitoring because they resolve genuine action switches: avoiding adult-biased trapping when cannibalism is strong (<code>HydraRisk = :strong</code>), and distinguishing coastal high-overlap sites (where <code>:native_mpa_protection</code> excels) from brackish low-overlap lagoons (where offshore octopuses cannot reach crabs).</li><li><strong><code>IsotopeDietProxy</code></strong> (biased by Prado Villegas et al. (<a href="#ref-Prado2024">2024</a>)’s <span>$-1.1‰$</span> fractionation shift) loses over 90% of the decision value of a direct salinity/habitat overlap survey (<code>EVSI = 0.134</code>).</li><li><strong><code>DenPitSurvey</code></strong> (<code>OctopusEstablishment</code>) has <code>EVSI = 0.000</code> under these composite weights because even high establishment cannot overcome <code>:octo_blu_stocking</code>’s aquaculture welfare penalty relative to <code>:native_mpa_protection</code> — a threshold explored quantitatively with continuous population dynamics in the companion ODE and VOI vignettes.</li></ul><h2 id="Management-takeaways"><a class="docs-heading-anchor" href="#Management-takeaways">Management takeaways</a><a id="Management-takeaways-1"></a><a class="docs-heading-anchor-permalink" href="#Management-takeaways" title="Permalink"></a></h2><ol><li><strong>Qualitative feedback loops cannot sign octopus biocontrol  outcomes:</strong> with adult cannibalism, delayed spawning, Shepherd  shelter competition, and non-target predation active, nearly 31% of  stable parameterisations flip the net effect of adding octopuses on  native bivalves and 27% flip juvenile crab abundance.</li><li><strong>Prospective non-native octopus introductions fail basic Pareto  screening:</strong> <code>:nonnative_introduction</code> is strictly Pareto-dominated  even by <code>:no_intervention</code>, while <code>:native_mpa_protection</code> and  <code>:integrated_mpa_trapping</code> anchor the exact rational frontier  alongside <code>:no_intervention</code>.</li><li><strong>Prioritise monitoring by EVSI, not mutual information:</strong> measuring  uncontrollable background drivers (<code>AdriaticPlanktonTow</code>) maximises  outcome entropy reduction while yielding zero decision value;  pre-pilot surveys should instead target action-switching mechanisms  — juvenile-to-adult trap ratios (Hydra risk) and coastal–lagoon  habitat overlap — while avoiding uncorrected <span>$\delta^{15}\text{N}$</span>  diet proxies.</li></ol><h2 id="References"><a class="docs-heading-anchor" href="#References">References</a><a id="References-1"></a><a class="docs-heading-anchor-permalink" href="#References" title="Permalink"></a></h2><div id="refs" class="references csl-bib-body hanging-indent"><div id="ref-ArechavalaLopez2019" class="csl-entry"><p>Arechavala-Lopez, Pablo et al. 2019. “Common Octopus Settled in Human-Altered Mediterranean Coastal Waters: From Individual Home Range to Population Dynamics.” <em>ICES Journal of Marine Science</em> 76 (2): 585–97. <a href="https://doi.org/10.1093/icesjms/fsy182">https://doi.org/10.1093/icesjms/fsy182</a>.</p></div><div id="ref-Baba2024" class="csl-entry"><p>Baba, I. et al. 2024. “Real-Case Study of the Moroccan Tri-Trophic Model with Alternative Food.” <em>International Journal of Computational Biology and Drug Design</em>, ahead of print. <a href="https://doi.org/10.1504/IJCBDD.2024.142284">https://doi.org/10.1504/IJCBDD.2024.142284</a>.</p></div><div id="ref-Falco2025" class="csl-entry"><p>Falco, Francesca et al. 2025. “Predation by Native Mediterranean Species on the Invasive Blue Crab.” <em>Animals</em> 15:</p><ol><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12729645/">https://pmc.ncbi.nlm.nih.gov/articles/PMC12729645/</a>.</li></ol></div><div id="ref-Fernandez2025" class="csl-entry"><p>Fernández, Á. et al. 2025. “First Records of Wild <em>Octopus Vulgaris</em> Preying on Adult Invasive Blue Crabs.” <em>Mediterranean Marine Science</em>. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11806378/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11806378/</a>.</p></div><div id="ref-Garside2015" class="csl-entry"><p>Garside, Christopher J., Tim M. Glasby, Melinda A. Coleman, Brendan P. Kelaher, and Melanie J. Bishop. 2015. “Putative Predators of <em>Carcinus Maenas</em> in Eastern Australia.” <em>Estuaries and Coasts</em> 38: 1557–68.</p></div><div id="ref-Grosholz2021" class="csl-entry"><p>Grosholz, Edwin, Gail Ashton, Marko Bradley, et al. 2021. “Stage-Specific Overcompensation, the Hydra Effect, and the Failure to Eradicate an Invasive Predator.” <em>Proceedings of the National Academy of Sciences</em> 118 (12): e2003955118. <a href="https://doi.org/10.1073/pnas.2003955118">https://doi.org/10.1073/pnas.2003955118</a>.</p></div><div id="ref-Livore2025" class="csl-entry"><p>Livore, Juan Pablo et al. 2025. “Predator-Prey Interaction Between a Native Octopus and an Invasive Crab.” <em>Estuarine, Coastal and Shelf Science</em> 319: 109253.</p></div><div id="ref-Marchessaux2023" class="csl-entry"><p>Marchessaux, Guillaume, Vojsava Gjoni, and Gianluca Sarà. 2023. “Environmental Drivers of Size-Based Population Structure, Sexual Maturity and Fecundity of Invasive Blue Crab in the Mediterranean Sea.” <em>PLoS ONE</em> 18 (8): e0289611. <a href="https://doi.org/10.1371/journal.pone.0289611">https://doi.org/10.1371/journal.pone.0289611</a>.</p></div><div id="ref-Noe2018" class="csl-entry"><p>Noè, S. et al. 2018. “Native Predators Control the Population of an Invasive Crab in No-Take Marine Protected Areas.” <em>Aquatic Conservation: Marine and Freshwater Ecosystems</em> 28: 1229–37. <a href="https://doi.org/10.1002/aqc.2921">https://doi.org/10.1002/aqc.2921</a>.</p></div><div id="ref-Powell2022" class="csl-entry"><p>Powell, J. et al. 2022. “Octopus Aquaculture: Welfare Practices and Challenges.” <em>Frontiers in Marine Science</em> 9: 9484201. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9484201/">https://pmc.ncbi.nlm.nih.gov/articles/PMC9484201/</a>.</p></div><div id="ref-Prado2024" class="csl-entry"><p>Prado Villegas, Patricia et al. 2024. <em>Trophic Role and Predatory Interactions Between Blue Crab and Native Species in Open Waters of the Ebro Delta</em>. <a href="https://diposit.ub.edu/dspace/handle/2445/222137">https://diposit.ub.edu/dspace/handle/2445/222137</a>.</p></div><div id="ref-RoaUreta2021" class="csl-entry"><p>Roa-Ureta, Rubén H. et al. 2021. “Estimation of the Spawning Stock and Recruitment Relationship of <em>Octopus Vulgaris</em> in Asturias with Generalized Depletion Models.” <em>ICES Journal of Marine Science</em> 78 (6): 2256–70. <a href="https://doi.org/10.1093/icesjms/fsab113">https://doi.org/10.1093/icesjms/fsab113</a>.</p></div><div id="ref-Shauer2026" class="csl-entry"><p>Shauer, M. et al. 2026. “Heterogeneity of Atlantic Blue Crab Invasion Stages and Population Structure in the Adriatic Sea.” <em>Frontiers in Marine Science</em> 13: 1852490. <a href="https://doi.org/10.3389/fmars.2026.1852490">https://doi.org/10.3389/fmars.2026.1852490</a>.</p></div><div id="ref-Zaragoza2026" class="csl-entry"><p>Zaragoza, N. et al. 2026. “Life-History Traits of the Common Octopus from the Balearic Islands.” <em>Fishes</em> 11 (8): 463. <a href="https://www.mdpi.com/2410-3888/11/8/463">https://www.mdpi.com/2410-3888/11/8/463</a>.</p></div></div></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../09_composing_a_monitoring_decision/">« Should we survey first? Composing a monitoring decision</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Sunday 29 November 2026 03:43">Sunday 29 November 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
