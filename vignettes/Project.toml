@@ -5,9 +5,12 @@ BayesianNetworks = "47d2e50c-3d9a-425e-96fd-023c794d3c65"
 CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
 CategoricalBayesianNetworks = "83c8271f-e735-439d-be5f-7ff3e7e4c690"
 CategoricalInfluenceDiagrams = "50ddae4b-1815-42e3-91f0-2e911b0f75ff"
+CausalLoopDiagrams = "a1d5c0e2-9b47-4e3a-8f61-3c2d6b8e7f10"
+DecisionAnalysis = "6a9d793e-d09c-4461-8cb4-55c12d181024"
 EcologicalBayesianNetworks = "c6b9e98e-d978-423e-90bc-2541a79df2a3"
 FiniteKernels = "2ee73795-50db-4096-9573-22982ed4949b"
 InfluenceDiagrams = "cd3dbe2d-275d-4a8e-841a-d44f7f7abf07"
+Plots = "91a5bcdd-55d7-5caf-9e0b-520d859cae80"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 
@@ -17,10 +20,13 @@ BayesianNetworkInference = {url = "https://github.com/ecorecipes/BayesianNetwork
 BayesianNetworks = {url = "https://github.com/ecorecipes/BayesianNetworks.jl"}
 CategoricalBayesianNetworks = {url = "https://github.com/ecorecipes/CategoricalBayesianNetworks.jl"}
 CategoricalInfluenceDiagrams = {url = "https://github.com/ecorecipes/CategoricalInfluenceDiagrams.jl"}
+CausalLoopDiagrams = {rev = "main", url = "https://github.com/ecorecipes/CausalLoopDiagrams.jl"}
+DecisionAnalysis = {rev = "main", url = "https://github.com/ecorecipes/DecisionAnalysis.jl"}
 EcologicalBayesianNetworks = {path = ".."}
 FiniteKernels = {url = "https://github.com/ecorecipes/FiniteKernels.jl"}
 InfluenceDiagrams = {url = "https://github.com/ecorecipes/InfluenceDiagrams.jl"}
 
 [compat]
 CSV = "0.10"
+Plots = "1"
 Statistics = "1"
