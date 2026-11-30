@@ -2,7 +2,7 @@
     ZooError <: BayesNetError
 
 Abstract supertype of every exception EcologicalBayesianNetworks.jl introduces. It subtypes
-BayesianNetworks' `BayesNetError` (ADR 0013): the zoo is built on BayesianNetworks, so its
+BayesianNetworks' `BayesNetError`: the zoo is built on BayesianNetworks, so its
 errors belong to that tier, and `AnyBayesNetError` catches them with every other typed error
 of the ecosystem.
 

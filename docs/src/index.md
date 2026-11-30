@@ -29,8 +29,8 @@ Each model lives in `models/<name>/metadata.toml` with its source, citation, lic
 and SHA-256. Files are committed verbatim only under CC BY, CC BY-SA, CC0 or MIT
 licences; everything else is fetched on demand and never redistributed or converted, and
 a few catalogue entries record data or code archives (`format = "package"`) from which a
-network can be rebuilt but which are not network files themselves. The policy is in
-`docs/adr/0008-model-zoo-licence-policy.md` and summarised in `models/README.md`.
+network can be rebuilt but which are not network files themselves. The licence
+policy is summarised in `models/README.md`.
 
 The fetch cache is not the user's to lose: `cache_dir()` follows an enclosing
 `with_cache_dir(f, dir)` block, then `ENV["ECOLOGICAL_BN_CACHE"]`, then the package's
@@ -53,7 +53,6 @@ composed with the grazing diagram of the management tutorial. The boundary carri
 vegetation hidden and the survey result observed, so the grazing decision acts only on the
 report. Survey designs are priced by changing the survey component alone, and every
 composite is checked against the same problem written as one influence diagram.
-`CategoricalInfluenceDiagrams.jl` is a dependency of the vignettes only, not of this package.
 
 ## References
 
