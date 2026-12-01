@@ -67,8 +67,20 @@ reference_grazing_id
 `reference_habitat_bn` and `reference_habitat_model` are re-exported from
 BayesianNetworks.jl; `reference_grazing_id` returns
 `InfluenceDiagrams.reference_grazing_model()`. `NetworkIR`, `BayesModel`,
-`InfluenceDiagramModel`, `read_network` and `has_decisions` are re-exported from the
-siblings for use in the vignettes.
+`InfluenceDiagramModel`, `ModelCard`, `ParameterProvenance`, `read_network` and
+`has_decisions` are re-exported from the siblings for use in the vignettes.
+
+## Model cards, benchmarks, and learning / elicitation bridges
+
+```@docs
+model_card
+ecological_benchmark_dataset
+ecological_elicitation_benchmark
+learn_ecological_model
+update_ecological_model
+elicit_ecological_model
+elicit_cpt_model
+```
 
 ## Errors
 
@@ -91,6 +103,7 @@ NotAModelFileError
 NoModelFileError
 FetchError
 ReconstructionOnlyError
+MissingZooExtensionError
 ```
 
 ## Everything else

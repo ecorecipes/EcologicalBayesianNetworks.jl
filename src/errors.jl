@@ -174,3 +174,21 @@ function Base.showerror(io::IO, e::NoModelFileError)
     return print(io, "NoModelFileError: model ", repr(e.name),
                  " is built in Julia and has no file; use load_model or model_ir")
 end
+
+"""
+    MissingZooExtensionError(operation, package)
+
+Raised when a weak-dependency bridge function (`operation`) is called without its optional
+partner `package` (`:BayesianNetworkLearning` or `:ExpertElicitation`) loaded. Load the
+partner package with `using \$(package)` to activate the package extension.
+"""
+struct MissingZooExtensionError <: ZooError
+    operation::Symbol
+    package::Symbol
+end
+
+function Base.showerror(io::IO, e::MissingZooExtensionError)
+    return print(io, "MissingZooExtensionError: `", e.operation,
+                 "` requires optional package `", e.package,
+                 "`; run `using ", e.package, "` to activate the extension")
+end
