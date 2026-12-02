@@ -34,8 +34,8 @@ using Downloads: Downloads
 using Scratch: @get_scratch!
 using CodecZlib: GzipDecompressorStream
 using BayesianNetworkFormats: BayesianNetworkFormats, NetworkIR, ChanceNode, DecisionNode,
-                              UtilityNode,
-                              read_network, detect_format, has_decisions, fixture_path
+    UtilityNode,
+    read_network, detect_format, has_decisions, fixture_path
 using BayesianNetworks: BayesianNetworks, BayesModel, ModelCard, ParameterProvenance
 using BayesianNetworkInference: BayesianNetworkInference
 using InfluenceDiagrams: InfluenceDiagrams, InfluenceDiagramModel
@@ -43,29 +43,29 @@ using FiniteKernels: FiniteKernels
 
 # errors.jl
 export ZooError, UnknownModelError, InvalidManifestError, ModelNotFetchedError,
-       NoDownloadURLError, ChecksumMismatchError, NotAModelFileError, NoModelFileError,
-       FetchError, ReconstructionOnlyError, MissingZooExtensionError
+    NoDownloadURLError, ChecksumMismatchError, NotAModelFileError, NoModelFileError,
+    FetchError, ReconstructionOnlyError, MissingZooExtensionError
 # registry.jl
 export ModelSpec, ModelCatalog, MODEL_SPECS, MODELS_DIR, MODEL_CATEGORY_ORDER,
-       model_info, model_catalog, available_models, model_categories, n_models,
-       catalog_table, read_manifest, load_model_specs, model_dir, is_verbatim,
-       is_fetch_only, is_builtin, is_reconstruction, is_redistributable,
-       is_influence_diagram
+    model_info, model_catalog, available_models, model_categories, n_models,
+    catalog_table, read_manifest, load_model_specs, model_dir, is_verbatim,
+    is_fetch_only, is_builtin, is_reconstruction, is_redistributable,
+    is_influence_diagram
 # cache.jl
 export cache_dir, with_cache_dir, CACHE_ENV_VAR, model_path, cached_path, fetch_model,
-       import_model, is_available, is_fetchable, fetchable_models, clear_cache,
-       verify_checksums, sha256_file, licence_text
+    import_model, is_available, is_fetchable, fetchable_models, clear_cache,
+    verify_checksums, sha256_file, licence_text
 # loading.jl
 export model_ir, load_model, model_summary, ModelSummary, read_model_file
 # bridges.jl (model cards, learning/elicitation benchmarks, weakdep extension entry points)
 export model_card, ecological_benchmark_dataset, ecological_elicitation_benchmark,
-       learn_ecological_model, update_ecological_model, elicit_ecological_model,
-       elicit_cpt_model
+    learn_ecological_model, update_ecological_model, elicit_ecological_model,
+    elicit_cpt_model
 # reference models
 export reference_habitat_bn, reference_habitat_model, reference_grazing_id
 # Re-exported from the siblings for convenience in vignettes.
 export NetworkIR, BayesModel, InfluenceDiagramModel, ModelCard, ParameterProvenance,
-       read_network, has_decisions
+    read_network, has_decisions
 # Re-exported exception roots and types (ADR 0013): the roots of the layers the zoo's API
 # raises, and, because the zoo re-exports Formats' reader, every exception type Formats
 # exports. Each binding is its owner's. No conformance adapter loads this package, so

@@ -21,18 +21,19 @@ TOML = "fa267f1f-6049-4f14-aa54-33bafae1ed76"
 BayesianNetworkLearning = "c6f86d51-2ece-4d71-8f22-93eafaa418c3"
 ExpertElicitation = "9c78b49a-bc65-4265-a875-57edaa317240"
 
-[extensions]
-EcologicalBayesianNetworksLearningExt = "BayesianNetworkLearning"
-EcologicalBayesianNetworksElicitationExt = "ExpertElicitation"
-
 [sources]
-BayesianNetworkFormats = {url = "https://github.com/ecorecipes/BayesianNetworkFormats.jl"}
-BayesianNetworkInference = {url = "https://github.com/ecorecipes/BayesianNetworkInference.jl"}
-BayesianNetworks = {url = "https://github.com/ecorecipes/BayesianNetworks.jl"}
-FiniteKernels = {url = "https://github.com/ecorecipes/FiniteKernels.jl"}
-InfluenceDiagrams = {url = "https://github.com/ecorecipes/InfluenceDiagrams.jl"}
+BayesianNetworkFormats = {rev = "main", url = "https://github.com/ecorecipes/BayesianNetworkFormats.jl"}
+BayesianNetworkInference = {rev = "main", url = "https://github.com/ecorecipes/BayesianNetworkInference.jl"}
+BayesianNetworks = {rev = "main", url = "https://github.com/ecorecipes/BayesianNetworks.jl"}
+FiniteKernels = {rev = "main", url = "https://github.com/ecorecipes/FiniteKernels.jl"}
+InfluenceDiagrams = {rev = "main", url = "https://github.com/ecorecipes/InfluenceDiagrams.jl"}
+
+[extensions]
+EcologicalBayesianNetworksElicitationExt = "ExpertElicitation"
+EcologicalBayesianNetworksLearningExt = "BayesianNetworkLearning"
 
 [compat]
+Aqua = "0.8"
 BayesianNetworkFormats = "0.1"
 BayesianNetworkInference = "0.1"
 BayesianNetworkLearning = "0.1"
@@ -43,6 +44,7 @@ Downloads = "1"
 ExpertElicitation = "0.1"
 FiniteKernels = "0.1"
 InfluenceDiagrams = "0.1"
+JET = "0.11, 0.12, 0.13"
 Random = "1"
 SHA = "0.7, 1"
 Scratch = "1"
@@ -51,7 +53,9 @@ Test = "1"
 julia = "1.13"
 
 [extras]
+Aqua = "4c88cf16-eb10-579e-8560-4a9242c79595"
+JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [targets]
-test = ["Test"]
+test = ["Aqua", "JET", "Test"]

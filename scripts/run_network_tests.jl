@@ -25,4 +25,4 @@ for (k, v) in VARS
     ENV[k] = v
 end
 
-Pkg.test(; test_args=ARGS)
+Pkg.test(; test_args = ARGS)

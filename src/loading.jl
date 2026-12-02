@@ -13,7 +13,7 @@ const _FILE_KEYS = (:strict, :max_states, :max_table_cells)
 # at precompile time, before this file is included.
 
 function _split_options(spec::ModelSpec, kw)
-    opts = merge(spec.parser_options, Dict{Symbol,Any}(pairs(kw)))
+    opts = merge(spec.parser_options, Dict{Symbol, Any}(pairs(kw)))
     unknown = setdiff(keys(opts), _OPTION_KEYS)
     isempty(unknown) ||
         throw(ArgumentError("unknown parser option(s) $(join(unknown, ", ")) for model $(spec.name); allowed: $(join(_OPTION_KEYS, ", "))"))
@@ -35,26 +35,38 @@ IR.
 function read_model_file(spec::ModelSpec, path::AbstractString; kw...)
     read_opts, _, _ = _split_options(spec, kw)
     spec.format == "neta" &&
-        throw(NotAModelFileError(spec.name,
-                                 "$(path) is a binary Netica .neta file, which BayesianNetworkFormats.jl cannot read; save it as .dne from Netica and import_model the result"))
+        throw(
+        NotAModelFileError(
+            spec.name,
+            "$(path) is a binary Netica .neta file, which BayesianNetworkFormats.jl cannot read; save it as .dne from Netica and import_model the result"
+        )
+    )
     if endswith(lowercase(path), ".gz")
         fmt = detect_format(path[1:(end - 3)])
         bytes = open(io -> read(GzipDecompressorStream(io)), path)
-        return read_network(IOBuffer(bytes), fmt; file=path, read_opts...)
+        return read_network(IOBuffer(bytes), fmt; file = path, read_opts...)
     end
     return read_network(path; read_opts...)
 end
 
 function _constructor(spec::ModelSpec)
     isdefined(@__MODULE__, Symbol(spec.constructor)) ||
-        throw(InvalidManifestError(joinpath(model_dir(spec), "metadata.toml"),
-                                   "constructor $(spec.constructor) is not defined in EcologicalBayesianNetworks"))
+        throw(
+        InvalidManifestError(
+            joinpath(model_dir(spec), "metadata.toml"),
+            "constructor $(spec.constructor) is not defined in EcologicalBayesianNetworks"
+        )
+    )
     f = getfield(@__MODULE__, Symbol(spec.constructor))
     # A manifest naming something that cannot build a model is the manifest's error, not
     # a `MethodError` at load time (ADR 0015).
     applicable(f) ||
-        throw(InvalidManifestError(joinpath(model_dir(spec), "metadata.toml"),
-                                   "constructor $(spec.constructor) cannot be called without arguments"))
+        throw(
+        InvalidManifestError(
+            joinpath(model_dir(spec), "metadata.toml"),
+            "constructor $(spec.constructor) cannot be called without arguments"
+        )
+    )
     return f
 end
 
@@ -112,7 +124,7 @@ function model_ir(name; kw...)
     _, validate_opts, _ = _split_options(spec, kw)
     if is_builtin(spec)
         _reject_builtin_options(spec, kw, _FILE_KEYS, "there is no file to parse")
-        ir = NetworkIR(_builtin_object(spec); name=spec.name)
+        ir = NetworkIR(_builtin_object(spec); name = spec.name)
     else
         ir = read_model_file(spec, model_path(spec); kw...)
     end
@@ -152,21 +164,25 @@ function load_model(name; kw...)
     _, _, build_opts = _split_options(spec, kw)
     if is_builtin(spec)
         _reject_builtin_options(spec, kw, _FILE_KEYS, "there is no file to parse")
-        _reject_builtin_options(spec, kw, _BUILD_KEYS,
-                                "its constructor returns a model with its kernels already bound")
+        _reject_builtin_options(
+            spec, kw, _BUILD_KEYS,
+            "its constructor returns a model with its kernels already bound"
+        )
         return _builtin_object(spec)
     end
     return _build_model(model_ir(spec; kw...); build_opts...)
 end
 
 function _is_influence_diagram(ir::NetworkIR)
-    return any(v -> v.kind in (DecisionNode, UtilityNode),
-               ir.variables)
+    return any(
+        v -> v.kind in (DecisionNode, UtilityNode),
+        ir.variables
+    )
 end
 
 function _build_model(ir::NetworkIR; kw...)
     return _is_influence_diagram(ir) ? InfluenceDiagramModel(ir; kw...) :
-           BayesModel(ir; kw...)
+        BayesModel(ir; kw...)
 end
 
 """
@@ -213,24 +229,30 @@ function model_summary(name; kw...)
     n_chance = count(v -> v.kind == ChanceNode, ir.variables)
     n_decision = count(v -> v.kind == DecisionNode, ir.variables)
     n_utility = count(v -> v.kind == UtilityNode, ir.variables)
-    n_arcs = sum(length(v.parents) for v in ir.variables; init=0)
+    n_arcs = sum(length(v.parents) for v in ir.variables; init = 0)
     skipped = get(ir.extras, :skipped, nothing)
     n_skipped = skipped === nothing ? 0 : length(skipped)
     n_missing = count(v -> v.kind == ChanceNode && v.table === nothing, ir.variables)
-    max_states = maximum((length(v.states) for v in ir.variables); init=0)
-    max_in = maximum((length(v.parents) for v in ir.variables); init=0)
-    return ModelSummary(spec.name, spec.title, spec.format, spec.licence,
-                        spec.redistribution, length(ir.variables), n_arcs, n_chance,
-                        n_decision, n_utility, n_skipped, n_missing, max_states, max_in,
-                        n_decision > 0, n_utility > 0, n_decision == 0 && n_utility == 0)
+    max_states = maximum((length(v.states) for v in ir.variables); init = 0)
+    max_in = maximum((length(v.parents) for v in ir.variables); init = 0)
+    return ModelSummary(
+        spec.name, spec.title, spec.format, spec.licence,
+        spec.redistribution, length(ir.variables), n_arcs, n_chance,
+        n_decision, n_utility, n_skipped, n_missing, max_states, max_in,
+        n_decision > 0, n_utility > 0, n_decision == 0 && n_utility == 0
+    )
 end
 
 function Base.show(io::IO, ::MIME"text/plain", s::ModelSummary)
     println(io, "ModelSummary ", s.name, " (", s.title, ")")
-    println(io, "  format / licence     ", s.format, " / ", s.licence, " (",
-            s.redistribution, ")")
-    println(io, "  nodes                ", s.n_nodes, " (", s.n_chance, " chance, ",
-            s.n_decision, " decision, ", s.n_utility, " utility)")
+    println(
+        io, "  format / licence     ", s.format, " / ", s.licence, " (",
+        s.redistribution, ")"
+    )
+    println(
+        io, "  nodes                ", s.n_nodes, " (", s.n_chance, " chance, ",
+        s.n_decision, " decision, ", s.n_utility, " utility)"
+    )
     println(io, "  arcs                 ", s.n_arcs)
     println(io, "  largest state space  ", s.max_states)
     println(io, "  largest in-degree    ", s.max_in_degree)
@@ -238,12 +260,16 @@ function Base.show(io::IO, ::MIME"text/plain", s::ModelSummary)
     s.n_missing_tables == 0 ||
         println(io, "  nodes without a CPT  ", s.n_missing_tables)
     kind = s.loadable ? "BayesModel" : "InfluenceDiagramModel"
-    print(io, "  load_model           ", kind,
-          s.n_missing_tables == 0 ? "" :
-          " ($(s.n_missing_tables) mechanism$(s.n_missing_tables == 1 ? "" : "s") unbound)")
+    print(
+        io, "  load_model           ", kind,
+        s.n_missing_tables == 0 ? "" :
+            " ($(s.n_missing_tables) mechanism$(s.n_missing_tables == 1 ? "" : "s") unbound)"
+    )
     return nothing
 end
 function Base.show(io::IO, s::ModelSummary)
-    return print(io, "ModelSummary(", repr(s.name), ", ", s.n_nodes, " nodes, ", s.n_arcs,
-                 " arcs)")
+    return print(
+        io, "ModelSummary(", repr(s.name), ", ", s.n_nodes, " nodes, ", s.n_arcs,
+        " arcs)"
+    )
 end

@@ -8,7 +8,7 @@ const README = normpath(joinpath(@__DIR__, "..", "README.md"))
 const BEGIN_MARK = "<!-- catalogue:begin -->"
 const END_MARK = "<!-- catalogue:end -->"
 
-table = sprint(io -> catalog_table(io, MODEL_SPECS; markdown=true))
+table = sprint(io -> catalog_table(io, MODEL_SPECS; markdown = true))
 block = string(BEGIN_MARK, "\n", table, END_MARK)
 
 text = read(README, String)

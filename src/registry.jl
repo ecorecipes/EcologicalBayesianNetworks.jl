@@ -18,8 +18,10 @@ const MODELS_DIR = normpath(joinpath(@__DIR__, "..", "models"))
 
 The allowed `category` values, in catalogue display order.
 """
-const MODEL_CATEGORY_ORDER = ("reference", "habitat", "population", "water", "risk",
-                              "biosecurity", "decision", "benchmark")
+const MODEL_CATEGORY_ORDER = (
+    "reference", "habitat", "population", "water", "risk",
+    "biosecurity", "decision", "benchmark",
+)
 
 const MODEL_CATEGORY_INDEX = Dict(c => i for (i, c) in enumerate(MODEL_CATEGORY_ORDER))
 
@@ -31,8 +33,10 @@ Netica `neta` (fetch-only, not readable), `julia` for models built in code, and 
 for a data or code archive from which a network can be reconstructed but which is not
 itself a network file (`redistribution = "reconstruction"`).
 """
-const MODEL_FORMATS = ("dne", "xdsl", "net", "bif", "dsc", "uai", "neta", "julia",
-                       "package")
+const MODEL_FORMATS = (
+    "dne", "xdsl", "net", "bif", "dsc", "uai", "neta", "julia",
+    "package",
+)
 
 """
     REDISTRIBUTION_KINDS
@@ -44,11 +48,13 @@ package: metadata and URLs only, nothing to load).
 """
 const REDISTRIBUTION_KINDS = ("verbatim", "fetch-only", "builtin", "reconstruction")
 
-const REQUIRED_MANIFEST_KEYS = ("name", "title", "category", "domain_tags", "format",
-                                "source_url", "download_url", "fetch_instructions",
-                                "citation", "doi", "licence", "redistribution",
-                                "has_decisions", "has_utilities", "n_nodes", "n_arcs",
-                                "retrieved", "sha256", "notes")
+const REQUIRED_MANIFEST_KEYS = (
+    "name", "title", "category", "domain_tags", "format",
+    "source_url", "download_url", "fetch_instructions",
+    "citation", "doi", "licence", "redistribution",
+    "has_decisions", "has_utilities", "n_nodes", "n_arcs",
+    "retrieved", "sha256", "notes",
+)
 
 """
     ModelSpec
@@ -88,15 +94,17 @@ Base.@kwdef struct ModelSpec
     sha256::String = ""
     known_parse_issue::String = ""
     notes::String = ""
-    parser_options::Dict{Symbol,Any} = Dict{Symbol,Any}()
+    parser_options::Dict{Symbol, Any} = Dict{Symbol, Any}()
     aliases::Vector{String} = String[]
     directory::String
 end
 
 function Base.show(io::IO, spec::ModelSpec)
-    return print(io, "ModelSpec(", repr(spec.name), ", ", spec.format, ", ",
-                 spec.redistribution,
-                 ")")
+    return print(
+        io, "ModelSpec(", repr(spec.name), ", ", spec.format, ", ",
+        spec.redistribution,
+        ")"
+    )
 end
 
 # Field-wise equality (the default compares Vector and Dict fields by identity).
@@ -173,7 +181,7 @@ Lower-case `name` and remove everything that is not a letter or a digit, so that
 `"Song Sparrow BDN"`, `:song_sparrow_bdn` and `"song-sparrow-bdn"` all find the same
 model.
 """
-function _normalize_model_lookup_key(name::Union{AbstractString,Symbol})
+function _normalize_model_lookup_key(name::Union{AbstractString, Symbol})
     return replace(lowercase(strip(String(name))), r"[^a-z0-9]+" => "")
 end
 
@@ -204,29 +212,47 @@ function _manifest_strings(d, key, path)
 end
 
 # Every parser option a manifest or a keyword may set; loading.jl says where each goes.
-const _OPTION_KEYS = (:strict, :atol, :renormalize, :allow_missing_tables, :max_states,
-                      :max_table_cells)
+const _OPTION_KEYS = (
+    :strict, :atol, :renormalize, :allow_missing_tables, :max_states,
+    :max_table_cells,
+)
 
 # One `[parser_options]` entry: a key `model_ir` accepts (`_OPTION_KEYS`, loading.jl) with
 # a value of the right type, checked when the manifest is read rather than when the model
 # is first loaded (ADR 0015).
 function _manifest_option(k::Symbol, v, path)
     k in _OPTION_KEYS ||
-        throw(InvalidManifestError(path,
-                                   "unknown parser option \"$k\"; allowed: $(join(_OPTION_KEYS, ", "))"))
+        throw(
+        InvalidManifestError(
+            path,
+            "unknown parser option \"$k\"; allowed: $(join(_OPTION_KEYS, ", "))"
+        )
+    )
     if k === :atol
         v isa Real && !(v isa Bool) && isfinite(v) && v >= 0 ||
-            throw(InvalidManifestError(path,
-                                       "parser option atol must be a finite nonnegative number, got $(repr(v))"))
+            throw(
+            InvalidManifestError(
+                path,
+                "parser option atol must be a finite nonnegative number, got $(repr(v))"
+            )
+        )
     elseif k in (:max_states, :max_table_cells)
         # the size limits of BayesianNetworkFormats' readers, which take positive integers
         v isa Integer && !(v isa Bool) && v >= 1 ||
-            throw(InvalidManifestError(path,
-                                       "parser option $k must be a positive integer, got $(repr(v))"))
+            throw(
+            InvalidManifestError(
+                path,
+                "parser option $k must be a positive integer, got $(repr(v))"
+            )
+        )
     else
         v isa Bool ||
-            throw(InvalidManifestError(path,
-                                       "parser option $k must be true or false, got $(repr(v))"))
+            throw(
+            InvalidManifestError(
+                path,
+                "parser option $k must be true or false, got $(repr(v))"
+            )
+        )
     end
     return v
 end
@@ -256,24 +282,44 @@ function read_manifest(path::AbstractString)
     dir = basename(dirname(path))
     missing_keys = [k for k in REQUIRED_MANIFEST_KEYS if !haskey(d, k)]
     isempty(missing_keys) ||
-        throw(InvalidManifestError(path,
-                                   "missing required keys: " * join(missing_keys, ", ")))
+        throw(
+        InvalidManifestError(
+            path,
+            "missing required keys: " * join(missing_keys, ", ")
+        )
+    )
     name = _manifest_string(d, "name", path)
     name == dir ||
-        throw(InvalidManifestError(path,
-                                   "name $(repr(name)) does not match the directory $(repr(dir))"))
+        throw(
+        InvalidManifestError(
+            path,
+            "name $(repr(name)) does not match the directory $(repr(dir))"
+        )
+    )
     category = _manifest_string(d, "category", path)
     category in MODEL_CATEGORY_ORDER ||
-        throw(InvalidManifestError(path,
-                                   "category $(repr(category)) is not one of $(join(MODEL_CATEGORY_ORDER, ", "))"))
+        throw(
+        InvalidManifestError(
+            path,
+            "category $(repr(category)) is not one of $(join(MODEL_CATEGORY_ORDER, ", "))"
+        )
+    )
     format = _manifest_string(d, "format", path)
     format in MODEL_FORMATS ||
-        throw(InvalidManifestError(path,
-                                   "format $(repr(format)) is not one of $(join(MODEL_FORMATS, ", "))"))
+        throw(
+        InvalidManifestError(
+            path,
+            "format $(repr(format)) is not one of $(join(MODEL_FORMATS, ", "))"
+        )
+    )
     redistribution = _manifest_string(d, "redistribution", path)
     redistribution in REDISTRIBUTION_KINDS ||
-        throw(InvalidManifestError(path,
-                                   "redistribution $(repr(redistribution)) is not one of $(join(REDISTRIBUTION_KINDS, ", "))"))
+        throw(
+        InvalidManifestError(
+            path,
+            "redistribution $(repr(redistribution)) is not one of $(join(REDISTRIBUTION_KINDS, ", "))"
+        )
+    )
     file = _manifest_string(d, "file", path)
     constructor = _manifest_string(d, "constructor", path)
     if redistribution == "verbatim"
@@ -282,35 +328,59 @@ function read_manifest(path::AbstractString)
             throw(InvalidManifestError(path, "committed file $(file) not found"))
     elseif redistribution == "fetch-only"
         isempty(file) ||
-            throw(InvalidManifestError(path,
-                                       "fetch-only models must not have a committed file"))
+            throw(
+            InvalidManifestError(
+                path,
+                "fetch-only models must not have a committed file"
+            )
+        )
     elseif redistribution == "reconstruction"
         format == "package" ||
-            throw(InvalidManifestError(path,
-                                       "reconstruction records must have format = \"package\""))
+            throw(
+            InvalidManifestError(
+                path,
+                "reconstruction records must have format = \"package\""
+            )
+        )
         isempty(file) ||
-            throw(InvalidManifestError(path,
-                                       "reconstruction records must not have a committed file"))
+            throw(
+            InvalidManifestError(
+                path,
+                "reconstruction records must not have a committed file"
+            )
+        )
         isempty(_manifest_string(d, "source_url", path)) &&
-            throw(InvalidManifestError(path,
-                                       "reconstruction records need a source_url: the record is the only thing they carry"))
+            throw(
+            InvalidManifestError(
+                path,
+                "reconstruction records need a source_url: the record is the only thing they carry"
+            )
+        )
     else
         format == "julia" ||
             throw(InvalidManifestError(path, "builtin models must have format = \"julia\""))
     end
     if format == "package"
         redistribution == "reconstruction" ||
-            throw(InvalidManifestError(path,
-                                       "format = \"package\" requires redistribution = \"reconstruction\""))
+            throw(
+            InvalidManifestError(
+                path,
+                "format = \"package\" requires redistribution = \"reconstruction\""
+            )
+        )
     end
     if format == "julia"
         redistribution == "builtin" ||
-            throw(InvalidManifestError(path,
-                                       "format = \"julia\" requires redistribution = \"builtin\""))
+            throw(
+            InvalidManifestError(
+                path,
+                "format = \"julia\" requires redistribution = \"builtin\""
+            )
+        )
         isempty(constructor) &&
             throw(InvalidManifestError(path, "Julia-built models need a constructor"))
     end
-    popts = Dict{Symbol,Any}()
+    popts = Dict{Symbol, Any}()
     if haskey(d, "parser_options")
         po = d["parser_options"]
         po isa AbstractDict ||
@@ -319,23 +389,25 @@ function read_manifest(path::AbstractString)
             popts[Symbol(k)] = _manifest_option(Symbol(k), v, path)
         end
     end
-    return ModelSpec(; name, title=_manifest_string(d, "title", path), category,
-                     domain_tags=_manifest_strings(d, "domain_tags", path), format, file,
-                     constructor, source_url=_manifest_string(d, "source_url", path),
-                     download_url=_manifest_string(d, "download_url", path),
-                     fetch_instructions=_manifest_string(d, "fetch_instructions", path),
-                     citation=_manifest_string(d, "citation", path),
-                     doi=_manifest_string(d, "doi", path),
-                     licence=_manifest_string(d, "licence", path), redistribution,
-                     has_decisions=_manifest_bool(d, "has_decisions", path),
-                     has_utilities=_manifest_bool(d, "has_utilities", path),
-                     n_nodes=_manifest_int(d, "n_nodes", path),
-                     n_arcs=_manifest_int(d, "n_arcs", path),
-                     retrieved=_manifest_string(d, "retrieved", path),
-                     sha256=lowercase(_manifest_string(d, "sha256", path)),
-                     known_parse_issue=_manifest_string(d, "known_parse_issue", path),
-                     notes=_manifest_string(d, "notes", path), parser_options=popts,
-                     aliases=_manifest_strings(d, "aliases", path), directory=dir)
+    return ModelSpec(;
+        name, title = _manifest_string(d, "title", path), category,
+        domain_tags = _manifest_strings(d, "domain_tags", path), format, file,
+        constructor, source_url = _manifest_string(d, "source_url", path),
+        download_url = _manifest_string(d, "download_url", path),
+        fetch_instructions = _manifest_string(d, "fetch_instructions", path),
+        citation = _manifest_string(d, "citation", path),
+        doi = _manifest_string(d, "doi", path),
+        licence = _manifest_string(d, "licence", path), redistribution,
+        has_decisions = _manifest_bool(d, "has_decisions", path),
+        has_utilities = _manifest_bool(d, "has_utilities", path),
+        n_nodes = _manifest_int(d, "n_nodes", path),
+        n_arcs = _manifest_int(d, "n_arcs", path),
+        retrieved = _manifest_string(d, "retrieved", path),
+        sha256 = lowercase(_manifest_string(d, "sha256", path)),
+        known_parse_issue = _manifest_string(d, "known_parse_issue", path),
+        notes = _manifest_string(d, "notes", path), parser_options = popts,
+        aliases = _manifest_strings(d, "aliases", path), directory = dir
+    )
 end
 
 _spec_sort_key(spec::ModelSpec) = (MODEL_CATEGORY_INDEX[spec.category], spec.name)
@@ -347,7 +419,7 @@ Read every `<dir>/*/metadata.toml`, sorted by category (in `MODEL_CATEGORY_ORDER
 name. Used once at precompile time to build [`MODEL_SPECS`](@ref); scripts call it to
 re-read manifests they have just edited.
 """
-function load_model_specs(dir::AbstractString=MODELS_DIR)
+function load_model_specs(dir::AbstractString = MODELS_DIR)
     specs = ModelSpec[]
     isdir(dir) || return specs
     for d in sort(readdir(dir))
@@ -357,7 +429,7 @@ function load_model_specs(dir::AbstractString=MODELS_DIR)
         dir == MODELS_DIR && include_dependency(path)
         push!(specs, read_manifest(path))
     end
-    sort!(specs; by=_spec_sort_key)
+    sort!(specs; by = _spec_sort_key)
     return specs
 end
 
@@ -380,7 +452,7 @@ model; nothing is redistributed whose licence does not allow it (see
 const MODEL_SPECS = load_model_specs()
 
 function _build_lookup(specs)
-    lookup = Dict{String,ModelSpec}()
+    lookup = Dict{String, ModelSpec}()
     for spec in specs
         lookup[_normalize_model_lookup_key(spec.name)] = spec
         for alias in spec.aliases
@@ -414,7 +486,7 @@ model_info("water").licence            # "CC BY-SA 3.0"
 model_info("Song Sparrow BDN").doi     # "10.59381/ofwegrfqyo"
 ```
 """
-function model_info(name::Union{AbstractString,Symbol})
+function model_info(name::Union{AbstractString, Symbol})
     spec = get(MODEL_SPEC_LOOKUP, _normalize_model_lookup_key(name), nothing)
     spec === nothing && throw(UnknownModelError(String(name)))
     return spec
@@ -482,12 +554,20 @@ package (`redistributable = true` for verbatim and built-in models, `false` for
 fetch-only), by `format`, or by a substring of the `licence`. Printing the result gives a
 text table; iterate it for the `ModelSpec`s.
 """
-function model_catalog(; category=nothing, kind::Symbol=:any, redistributable=nothing,
-                       format=nothing, licence=nothing)
-    return ModelCatalog([spec
-                         for spec in MODEL_SPECS
-                         if _matches(spec; category, kind, redistributable, format,
-                                     licence)])
+function model_catalog(;
+        category = nothing, kind::Symbol = :any, redistributable = nothing,
+        format = nothing, licence = nothing
+    )
+    return ModelCatalog(
+        [
+            spec
+                for spec in MODEL_SPECS
+                if _matches(
+                    spec; category, kind, redistributable, format,
+                    licence
+                )
+        ]
+    )
 end
 
 """
@@ -495,17 +575,21 @@ end
 
 Sorted names of the registered models, filtered as in [`model_catalog`](@ref).
 """
-function available_models(; category=nothing, kind::Symbol=:any, redistributable=nothing)
+function available_models(; category = nothing, kind::Symbol = :any, redistributable = nothing)
     return sort!([spec.name for spec in model_catalog(; category, kind, redistributable)])
 end
 
-const CATALOG_COLUMNS = ("name", "category", "format", "licence", "redistribution",
-                         "nodes", "arcs", "kind")
+const CATALOG_COLUMNS = (
+    "name", "category", "format", "licence", "redistribution",
+    "nodes", "arcs", "kind",
+)
 
 function _catalog_row(spec::ModelSpec)
-    return (spec.name, spec.category, spec.format, spec.licence, spec.redistribution,
-            string(spec.n_nodes), string(spec.n_arcs),
-            is_reconstruction(spec) ? "package" : is_influence_diagram(spec) ? "ID" : "BN")
+    return (
+        spec.name, spec.category, spec.format, spec.licence, spec.redistribution,
+        string(spec.n_nodes), string(spec.n_arcs),
+        is_reconstruction(spec) ? "package" : is_influence_diagram(spec) ? "ID" : "BN",
+    )
 end
 
 """
@@ -515,13 +599,17 @@ Print `specs` as a plain-text (or, with `markdown = true`, GitHub-flavoured Mark
 table with the columns name, category, format, licence, redistribution, nodes, arcs and
 kind (`BN`, `ID` or `package`).
 """
-function catalog_table(io::IO, specs; markdown::Bool=false)
+function catalog_table(io::IO, specs; markdown::Bool = false)
     rows = [_catalog_row(spec) for spec in specs]
-    widths = [maximum(length, (CATALOG_COLUMNS[j], (r[j] for r in rows)...))
-              for j in eachindex(CATALOG_COLUMNS)]
+    widths = [
+        maximum(length, (CATALOG_COLUMNS[j], (r[j] for r in rows)...))
+            for j in eachindex(CATALOG_COLUMNS)
+    ]
     function fmt(cells)
-        return join((rpad(c, w) for (c, w) in zip(cells, widths)),
-                    markdown ? " | " : "  ")
+        return join(
+            (rpad(c, w) for (c, w) in zip(cells, widths)),
+            markdown ? " | " : "  "
+        )
     end
     if markdown
         println(io, "| ", fmt(CATALOG_COLUMNS), " |")
@@ -545,26 +633,32 @@ Base.show(io::IO, c::ModelCatalog) = print(io, "ModelCatalog(", length(c), " mod
 
 function Base.show(io::IO, ::MIME"text/plain", spec::ModelSpec)
     println(io, "ModelSpec ", spec.name)
-    for (label, value) in (("title", spec.title), ("category", spec.category),
-                           ("tags", join(spec.domain_tags, ", ")),
-                           ("format", spec.format),
-                           ("file", isempty(spec.file) ? "(none)" : spec.file),
-                           ("constructor", spec.constructor),
-                           ("licence", spec.licence),
-                           ("redistribution", spec.redistribution),
-                           ("nodes / arcs", "$(spec.n_nodes) / $(spec.n_arcs)"),
-                           ("kind",
-                            is_reconstruction(spec) ? "reconstruction package" :
-                            is_influence_diagram(spec) ? "influence diagram" :
-                            "Bayesian network"),
-                           ("source", spec.source_url), ("download", spec.download_url),
-                           ("doi", spec.doi), ("citation", spec.citation),
-                           ("retrieved", spec.retrieved), ("sha256", spec.sha256),
-                           ("parser options",
-                            join(("$k = $v" for (k, v) in spec.parser_options), ", ")),
-                           ("known parse issue", spec.known_parse_issue),
-                           ("fetch instructions", spec.fetch_instructions),
-                           ("notes", spec.notes))
+    for (label, value) in (
+            ("title", spec.title), ("category", spec.category),
+            ("tags", join(spec.domain_tags, ", ")),
+            ("format", spec.format),
+            ("file", isempty(spec.file) ? "(none)" : spec.file),
+            ("constructor", spec.constructor),
+            ("licence", spec.licence),
+            ("redistribution", spec.redistribution),
+            ("nodes / arcs", "$(spec.n_nodes) / $(spec.n_arcs)"),
+            (
+                "kind",
+                is_reconstruction(spec) ? "reconstruction package" :
+                    is_influence_diagram(spec) ? "influence diagram" :
+                    "Bayesian network",
+            ),
+            ("source", spec.source_url), ("download", spec.download_url),
+            ("doi", spec.doi), ("citation", spec.citation),
+            ("retrieved", spec.retrieved), ("sha256", spec.sha256),
+            (
+                "parser options",
+                join(("$k = $v" for (k, v) in spec.parser_options), ", "),
+            ),
+            ("known parse issue", spec.known_parse_issue),
+            ("fetch instructions", spec.fetch_instructions),
+            ("notes", spec.notes),
+        )
         isempty(value) && continue
         println(io, "  ", rpad(label, 19), value)
     end

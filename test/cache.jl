@@ -13,10 +13,12 @@
         @test fetch_model("water") == model_path("water")
         @test import_model("water", model_path("water")) == model_path("water")
         @test_throws NoModelFileError fetch_model("reference_habitat_bn")
-        @test_throws NoModelFileError import_model("reference_habitat_bn",
-                                                   model_path("water"))
+        @test_throws NoModelFileError import_model(
+            "reference_habitat_bn",
+            model_path("water")
+        )
         @test licence_text("water") !== nothing &&
-              occursin("CC BY-SA", licence_text("water"))
+            occursin("CC BY-SA", licence_text("water"))
         @test licence_text("animals") === nothing
     end
 
@@ -24,7 +26,7 @@
         spec = model_info("plexus_teb_bat_site")
         @test is_fetch_only(spec) && is_fetchable(spec)
         @test "plexus_teb_bat_site" in fetchable_models()
-        clear_cache(; name="plexus_teb_bat_site")
+        clear_cache(; name = "plexus_teb_bat_site")
         @test !is_available("plexus_teb_bat_site")
         e = try
             model_path("plexus_teb_bat_site")
@@ -50,24 +52,26 @@
 
     @testset "import_model round trip" begin
         # Use a fetch-only spec whose checksum we control: build one from the koalas file.
-        spec = ModelSpec(; name="koalas_import_test", title="t", category="decision",
-                         format="dne", redistribution="fetch-only", directory="koalas",
-                         sha256=model_info("koalas").sha256)
+        spec = ModelSpec(;
+            name = "koalas_import_test", title = "t", category = "decision",
+            format = "dne", redistribution = "fetch-only", directory = "koalas",
+            sha256 = model_info("koalas").sha256
+        )
         src = model_path("koalas")
         mktempdir() do tmp
             copy = joinpath(tmp, "Koalas copy.dne")
             cp(src, copy)
             dest = E.cached_path(spec)
-            rm(dirname(dest); recursive=true, force=true)
+            rm(dirname(dest); recursive = true, force = true)
             @test E.check_model_file(spec, copy) === nothing
             @test E._verify_checksum(spec, copy) == spec.sha256
             mkpath(dirname(dest))
-            cp(copy, dest; force=true)
+            cp(copy, dest; force = true)
             @test isfile(dest)
             @test read(dest) == read(src)
             @test E.read_model_file(spec, dest).name == "Koalas"
             @test "koalas_import_test" ∈ readdir(cache_dir())
-            rm(dirname(dest); recursive=true, force=true)
+            rm(dirname(dest); recursive = true, force = true)
 
             # Wrong bytes: checksum mismatch, with the expected and actual digests.
             bad = joinpath(tmp, "bad.dne")
@@ -100,9 +104,11 @@
             @test_throws ChecksumMismatchError import_model("animals", copy)
 
             # A manifest without a checksum warns and records nothing.
-            nosum = ModelSpec(; name="nosum", title="t", category="decision",
-                              format="dne", redistribution="fetch-only",
-                              directory="koalas")
+            nosum = ModelSpec(;
+                name = "nosum", title = "t", category = "decision",
+                format = "dne", redistribution = "fetch-only",
+                directory = "koalas"
+            )
             @test_logs (:warn, r"no sha256") E._verify_checksum(nosum, copy)
         end
     end
@@ -113,11 +119,15 @@
         spec = model_info("koalas")
         @test import_model("koalas", model_path("koalas")) == model_path("koalas")
         @test E.cached_file_name(model_info("animals")) == "animals.dne"
-        @test E.cached_file_name(ModelSpec(; name="z", title="t", category="benchmark",
-                                           format="net", redistribution="fetch-only",
-                                           directory="z",
-                                           download_url="http://x/z.net.gz")) ==
-              "z.net.gz"
+        @test E.cached_file_name(
+            ModelSpec(;
+                name = "z", title = "t", category = "benchmark",
+                format = "net", redistribution = "fetch-only",
+                directory = "z",
+                download_url = "http://x/z.net.gz"
+            )
+        ) ==
+            "z.net.gz"
         @test startswith(E.cached_path(model_info("animals")), cache_dir())
         @test isdir(cache_dir())
         @test occursin("EcologicalBayesianNetworks", E.USER_AGENT)
@@ -159,14 +169,16 @@
     end
 
     @testset "verify_checksums collecting mode" begin
-        result = verify_checksums(; collect_mismatches=true)
+        result = verify_checksums(; collect_mismatches = true)
         @test result.checked == verify_checksums()
         @test isempty(result.mismatches)
     end
 
     @testset "FetchError" begin
-        e = FetchError("animals", "https://example.invalid/x.dne",
-                       ErrorException("connection refused"))
+        e = FetchError(
+            "animals", "https://example.invalid/x.dne",
+            ErrorException("connection refused")
+        )
         @test e isa ZooError
         msg = sprint(showerror, e)
         @test occursin("FetchError", msg)
@@ -178,14 +190,16 @@
         spec = model_info("animals")
         # A file:// URL that does not exist fails in curl exactly as an HTTP error does,
         # without touching the network.
-        bad = ModelSpec(; name=spec.name, title=spec.title, category=spec.category,
-                        format=spec.format, redistribution="fetch-only",
-                        directory=spec.directory, sha256=spec.sha256,
-                        download_url="file:///ecorecipes-no-such-directory/missing.dne")
+        bad = ModelSpec(;
+            name = spec.name, title = spec.title, category = spec.category,
+            format = spec.format, redistribution = "fetch-only",
+            directory = spec.directory, sha256 = spec.sha256,
+            download_url = "file:///ecorecipes-no-such-directory/missing.dne"
+        )
         mktempdir() do tmp
             with_cache_dir(tmp) do
                 err = try
-                    fetch_model(bad; verbose=false)
+                    fetch_model(bad; verbose = false)
                 catch caught
                     caught
                 end
@@ -217,7 +231,7 @@
         marker = joinpath(cache_dir(), "zz_test_entry")
         mkpath(marker)
         touch(joinpath(marker, "x"))
-        clear_cache(; name="animals")
+        clear_cache(; name = "animals")
         @test isdir(marker)
         clear_cache()
         @test !isdir(marker)

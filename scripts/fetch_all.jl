@@ -15,7 +15,7 @@ for spec in MODEL_SPECS
         continue
     end
     try
-        path = fetch_model(spec.name; force=FORCE, verbose=false)
+        path = fetch_model(spec.name; force = FORCE, verbose = false)
         println(rpad(spec.name, 30), " ok  ", path)
     catch e
         push!(failures, spec.name)

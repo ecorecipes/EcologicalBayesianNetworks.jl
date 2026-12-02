@@ -1,14 +1,14 @@
 using Test
 using EcologicalBayesianNetworks
 using BayesianNetworkFormats: BayesianNetworkFormats, NetworkIR, ChanceNode, DecisionNode,
-                              UtilityNode, ParseError, ValidationError, read_network
+    UtilityNode, ParseError, ValidationError, read_network
 using CodecZlib: GzipDecompressor, transcode
 using BayesianNetworks: BayesianNetworks, BayesModel, marginal, validate, syntax,
-                        variable_names, probability, missing_kernels, MissingKernelError,
-                        UnnormalizedKernelError
+    variable_names, probability, missing_kernels, MissingKernelError,
+    UnnormalizedKernelError
 using InfluenceDiagrams: InfluenceDiagrams, InfluenceDiagramModel, optimize,
-                         DecisionVariableElimination, ExhaustivePolicySearch,
-                         expected_utility, policy_table, IncompleteStrategyError, nparts
+    DecisionVariableElimination, ExhaustivePolicySearch,
+    expected_utility, policy_table, IncompleteStrategyError, nparts
 using SHA: sha256
 
 const E = EcologicalBayesianNetworks
@@ -73,6 +73,8 @@ mktempdir() do cache_root
             include("scripts.jl")
             include("errors.jl")
             include("docstrings.jl")
+            include("test_aqua.jl")
+            include("test_jet.jl")
             FETCH && include("fetch.jl")
         end
     end

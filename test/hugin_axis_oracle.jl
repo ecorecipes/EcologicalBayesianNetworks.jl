@@ -41,13 +41,15 @@ function _parse_nested(s::AbstractString, i::Int)
 end
 
 function _hugin_potentials(text)
-    out = Tuple{String,Vector{String},Any}[]
+    out = Tuple{String, Vector{String}, Any}[]
     for m in
-        eachmatch(r"potential\s*\(\s*([^\)\|]+?)\s*(?:\|\s*([^\)]*?))?\s*\)\s*\{(.*?)\}"s,
-                  text)
+        eachmatch(
+            r"potential\s*\(\s*([^\)\|]+?)\s*(?:\|\s*([^\)]*?))?\s*\)\s*\{(.*?)\}"s,
+            text
+        )
         child = String(strip(m.captures[1]))
         parents = m.captures[2] === nothing ? String[] :
-                  String.(split(strip(m.captures[2])))
+            String.(split(strip(m.captures[2])))
         d = match(r"data\s*=\s*(.*?);"s, m.captures[3])
         d === nothing && continue
         tree, _ = _parse_nested(String(d.captures[1]), 1)
@@ -61,7 +63,7 @@ function _walk_nested!(tree, var, idx, state)
         for (j, val) in enumerate(tree)
             state.assertions += 1
             got = var.table[idx..., j]
-            isapprox(got, val; atol=1e-9) ||
+            isapprox(got, val; atol = 1.0e-9) ||
                 push!(state.mismatches, (var.id, copy(idx), j, got, val))
         end
     else
@@ -78,9 +80,13 @@ mutable struct _AxisState
 end
 
 @testset "HUGIN data nesting witnesses the CPT axis convention" begin
-    paths = sort([joinpath(root, f)
-                  for (root, _, files) in walkdir(joinpath(@__DIR__, "..", "models"))
-                  for f in files if endswith(f, ".net.gz")])
+    paths = sort(
+        [
+            joinpath(root, f)
+                for (root, _, files) in walkdir(joinpath(@__DIR__, "..", "models"))
+                for f in files if endswith(f, ".net.gz")
+        ]
+    )
     @test length(paths) == 4
 
     total = 0
@@ -96,7 +102,7 @@ end
         for (child, parents, tree) in _hugin_potentials(text)
             var = get(byid, child, nothing)
             if var === nothing || var.table === nothing ||
-               String.(var.parents) != parents
+                    String.(var.parents) != parents
                 skipped += 1
                 continue
             end

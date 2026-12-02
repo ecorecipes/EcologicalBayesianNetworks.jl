@@ -9,7 +9,7 @@
         @test isfile(script)
         out = IOBuffer()
         cmd = `$(Base.julia_cmd()) --project=$(root) --startup-file=no $(script) --check`
-        ok = success(pipeline(ignorestatus(cmd); stdout=out, stderr=out))
+        ok = success(pipeline(ignorestatus(cmd); stdout = out, stderr = out))
         text = String(take!(out))
         ok ||
             @info "scripts/update_readme_table.jl --check failed; run it without --check" output = text

@@ -29,7 +29,7 @@ function _match_row_labels(txt::AbstractString, pstates::Vector{Vector{String}})
     idx = Int[]
     for states in pstates
         hit = 0
-        for k in sortperm(states; by=length, rev=true)
+        for k in sortperm(states; by = length, rev = true)
             st = _collapse_ws(states[k])
             startswith(s, st) || continue
             rest = SubString(s, 1 + ncodeunits(st))
@@ -47,7 +47,7 @@ end
 
 # A row may wrap over several lines; the comment marks its end.
 function _netica_row_witnesses(path)
-    out = Tuple{String,String,Vector{Float64}}[]
+    out = Tuple{String, String, Vector{Float64}}[]
     node = ""
     inblock = false
     buf = Float64[]
@@ -64,7 +64,7 @@ function _netica_row_witnesses(path)
             push!(buf, parse(Float64, numstr.match))
         end
         if occursin("//", raw)
-            comment = strip(replace(split(raw, "//"; limit=2)[2], r";\s*$" => ""))
+            comment = strip(replace(split(raw, "//"; limit = 2)[2], r";\s*$" => ""))
             if !isempty(comment) && !isempty(buf)
                 push!(out, (node, String(comment), copy(buf)))
                 empty!(buf)
@@ -76,11 +76,17 @@ function _netica_row_witnesses(path)
 end
 
 @testset "Netica row comments witness the CPT axis convention" begin
-    paths = sort(filter(p -> endswith(p, ".dne"),
-                        [joinpath(root, f)
-                         for (root, _, files) in
-                             walkdir(joinpath(@__DIR__, "..", "models"))
-                         for f in files]))
+    paths = sort(
+        filter(
+            p -> endswith(p, ".dne"),
+            [
+                joinpath(root, f)
+                    for (root, _, files) in
+                    walkdir(joinpath(@__DIR__, "..", "models"))
+                    for f in files
+            ]
+        )
+    )
     @test length(paths) == 6
     FETCH && push!(paths, fetch_model("marten_age"))
 
@@ -92,11 +98,11 @@ end
     for path in paths
         ir = read_network(path)
         byid = Dict(v.id => v for v in ir.variables)
-        mismatches = Tuple{String,String,Int,Float64,Float64}[]
+        mismatches = Tuple{String, String, Int, Float64, Float64}[]
         for (node, comment, row) in _netica_row_witnesses(path)
             var = get(byid, Symbol(node), nothing)
             if var === nothing || var.table === nothing || isempty(var.parents) ||
-               length(row) != length(var.states)
+                    length(row) != length(var.states)
                 continue
             end
             pstates = Vector{String}[byid[p].states for p in var.parents]
@@ -108,7 +114,7 @@ end
             for (j, val) in enumerate(row)
                 assertions += 1
                 got = var.table[idx..., j]
-                isapprox(got, val; atol=1e-9) ||
+                isapprox(got, val; atol = 1.0e-9) ||
                     push!(mismatches, (node, comment, j, got, val))
             end
             rows += 1

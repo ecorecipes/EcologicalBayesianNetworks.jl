@@ -1,7 +1,9 @@
 @testset "model cards, benchmarks, and bridge stubs" begin
     @testset "populated ModelCard for built-in and published models" begin
-        for name in ("reference_habitat_bn", "reference_grazing_id",
-                     "native_fish_v1", "waterhole_fence")
+        for name in (
+                "reference_habitat_bn", "reference_grazing_id",
+                "native_fish_v1", "waterhole_fence",
+            )
             card = model_card(name)
             @test card isa ModelCard
             @test isempty(BayesianNetworks.undocumented_mechanisms(card))
@@ -34,8 +36,10 @@
         @test occursin("grazing", lowercase(gcard.decision_context))
 
         # Keyword overrides work on both BayesModel and InfluenceDiagramModel
-        ov = model_card(reference_habitat_model(); name=:custom_habitat,
-                        decision_context="Site-specific override", license="MIT")
+        ov = model_card(
+            reference_habitat_model(); name = :custom_habitat,
+            decision_context = "Site-specific override", license = "MIT"
+        )
         @test ov.name === :custom_habitat
         @test ov.decision_context == "Site-specific override"
         @test ov.license == "MIT"
@@ -46,14 +50,16 @@
 
     @testset "ecological benchmark datasets" begin
         for bname in (:habitat, :riparian_health, :estuary_bloom)
-            b1 = ecological_benchmark_dataset(bname; n=120, seed=17)
-            b2 = ecological_benchmark_dataset(bname; n=120, seed=17)
+            b1 = ecological_benchmark_dataset(bname; n = 120, seed = 17)
+            b2 = ecological_benchmark_dataset(bname; n = 120, seed = 17)
             @test b1.name === bname
             @test b1.data == b2.data
             @test !isempty(b1.endpoint)
             @test !isempty(b1.truth_edges)
-            @test validate(b1.truth_model; closed=true, unique_names=true,
-                           semantics=true) === nothing
+            @test validate(
+                b1.truth_model; closed = true, unique_names = true,
+                semantics = true
+            ) === nothing
             for (v, st) in pairs(b1.states)
                 col = getproperty(b1.data, v)
                 @test length(col) == 120
@@ -61,18 +67,18 @@
             end
         end
         @test_throws ArgumentError ecological_benchmark_dataset(:unknown_dataset)
-        @test_throws ArgumentError ecological_benchmark_dataset(:habitat; n=0)
+        @test_throws ArgumentError ecological_benchmark_dataset(:habitat; n = 0)
     end
 
     @testset "ecological elicitation benchmark" begin
         eb = ecological_elicitation_benchmark(:riparian_restoration)
         @test eb.name === :riparian_restoration
-        @test validate(eb.syntax; closed=true, unique_names=true) === nothing
+        @test validate(eb.syntax; closed = true, unique_names = true) === nothing
         @test length(eb.seed_questions) == 8
         @test length(eb.expert_assessments) == 3
         @test haskey(eb.idea_priors, :Flow) && haskey(eb.idea_priors, :Riparian)
         @test haskey(eb.cain_cpts, :HabitatCondition) &&
-              haskey(eb.cain_cpts, :FishPersistence)
+            haskey(eb.cain_cpts, :FishPersistence)
         @test eb.endpoint == "FishPersistence"
         @test_throws ArgumentError ecological_elicitation_benchmark(:no_such_scenario)
     end
@@ -85,19 +91,27 @@
         @test occursin("MissingZooExtensionError", msg)
         @test occursin("BayesianNetworkLearning", msg)
 
-        if Base.get_extension(EcologicalBayesianNetworks,
-                              :EcologicalBayesianNetworksLearningExt) === nothing
-            ds = ecological_benchmark_dataset(:estuary_bloom; n=20)
+        if Base.get_extension(
+                EcologicalBayesianNetworks,
+                :EcologicalBayesianNetworksLearningExt
+            ) === nothing
+            ds = ecological_benchmark_dataset(:estuary_bloom; n = 20)
             @test_throws MissingZooExtensionError learn_ecological_model(ds)
-            @test_throws MissingZooExtensionError update_ecological_model(reference_habitat_model(),
-                                                                          ds)
+            @test_throws MissingZooExtensionError update_ecological_model(
+                reference_habitat_model(),
+                ds
+            )
         end
-        if Base.get_extension(EcologicalBayesianNetworks,
-                              :EcologicalBayesianNetworksElicitationExt) === nothing
+        if Base.get_extension(
+                EcologicalBayesianNetworks,
+                :EcologicalBayesianNetworksElicitationExt
+            ) === nothing
             eb = ecological_elicitation_benchmark(:riparian_restoration)
             @test_throws MissingZooExtensionError elicit_ecological_model(eb)
-            @test_throws MissingZooExtensionError elicit_cpt_model(reference_habitat_model(),
-                                                                   nothing)
+            @test_throws MissingZooExtensionError elicit_cpt_model(
+                reference_habitat_model(),
+                nothing
+            )
         end
     end
 end

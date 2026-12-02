@@ -11,7 +11,7 @@ const USER_AGENT = "EcologicalBayesianNetworks.jl (Julia $(VERSION); https://git
 
 # Set by `with_cache_dir`; takes precedence over ENV["ECOLOGICAL_BN_CACHE"] and over the
 # Scratch.jl space so that a test suite or a vignette never touches the user's real cache.
-const _CACHE_OVERRIDE = Ref{Union{Nothing,String}}(nothing)
+const _CACHE_OVERRIDE = Ref{Union{Nothing, String}}(nothing)
 
 """
     CACHE_ENV_VAR
@@ -114,8 +114,12 @@ function model_path(name)
     is_verbatim(spec) && return joinpath(model_dir(spec), spec.file)
     path = cached_path(spec)
     isfile(path) && return path
-    return throw(ModelNotFetchedError(spec.name, spec.fetch_instructions,
-                                      spec.download_url))
+    return throw(
+        ModelNotFetchedError(
+            spec.name, spec.fetch_instructions,
+            spec.download_url
+        )
+    )
 end
 
 """
@@ -164,8 +168,12 @@ function check_model_file(spec::ModelSpec, path::AbstractString)
     # Binary content (gzip, .neta) cannot be an HTML page; only inspect valid text.
     head = isvalid(String, raw) ? lowercase(String(raw)) : ""
     any(m -> occursin(m, head), _HTML_MARKERS) &&
-        throw(NotAModelFileError(spec.name,
-                                 "$(path) looks like an HTML page rather than a $(spec.format) file; the server may have returned an error or login page"))
+        throw(
+        NotAModelFileError(
+            spec.name,
+            "$(path) looks like an HTML page rather than a $(spec.format) file; the server may have returned an error or login page"
+        )
+    )
     return nothing
 end
 
@@ -198,7 +206,7 @@ system temporary directory, so the final rename stays on one filesystem; a depot
 volume separate from `/tmp` (Docker, CI runners) would otherwise fail with
 `IOError: rename: cross-device link`.
 """
-function fetch_model(name; force::Bool=false, verbose::Bool=true)
+function fetch_model(name; force::Bool = false, verbose::Bool = true)
     spec = model_info(name)
     is_fetch_only(spec) || return model_path(spec)
     dest = cached_path(spec)
@@ -211,8 +219,10 @@ function fetch_model(name; force::Bool=false, verbose::Bool=true)
     close(io)
     try
         try
-            Downloads.download(spec.download_url, tmp;
-                               headers=["User-Agent" => USER_AGENT])
+            Downloads.download(
+                spec.download_url, tmp;
+                headers = ["User-Agent" => USER_AGENT]
+            )
         catch e
             e isa InterruptException && rethrow()
             throw(FetchError(spec.name, spec.download_url, e))
@@ -221,7 +231,7 @@ function fetch_model(name; force::Bool=false, verbose::Bool=true)
         _verify_checksum(spec, tmp)
         _move_into_place(tmp, dest)
     finally
-        isfile(tmp) && rm(tmp; force=true)
+        isfile(tmp) && rm(tmp; force = true)
     end
     return dest
 end
@@ -231,11 +241,11 @@ end
 # the cache root is itself a mount point or a bind mount.
 function _move_into_place(tmp::AbstractString, dest::AbstractString)
     try
-        mv(tmp, dest; force=true)
+        mv(tmp, dest; force = true)
     catch e
         e isa Base.IOError || rethrow()
-        cp(tmp, dest; force=true)
-        rm(tmp; force=true)
+        cp(tmp, dest; force = true)
+        rm(tmp; force = true)
     end
     return dest
 end
@@ -262,7 +272,7 @@ function import_model(name, path::AbstractString)
     is_verbatim(spec) && return model_path(spec)
     dest = cached_path(spec)
     mkpath(dirname(dest))
-    cp(path, dest; force=true)
+    cp(path, dest; force = true)
     return dest
 end
 
@@ -274,15 +284,15 @@ model `name`. This removes files the user downloaded: call it inside
 [`with_cache_dir`](@ref) (as the test suite does) whenever the real cache must be left
 alone.
 """
-function clear_cache(; name=nothing)
+function clear_cache(; name = nothing)
     if name === nothing
         dir = cache_dir()
         for entry in readdir(dir)
-            rm(joinpath(dir, entry); recursive=true, force=true)
+            rm(joinpath(dir, entry); recursive = true, force = true)
         end
     else
         spec = model_info(name)
-        rm(joinpath(cache_dir(), spec.name); recursive=true, force=true)
+        rm(joinpath(cache_dir(), spec.name); recursive = true, force = true)
     end
     return nothing
 end
@@ -304,8 +314,10 @@ result = verify_checksums(; include_cache = true, collect_mismatches = true)
 isempty(result.mismatches) || foreach(e -> println(sprint(showerror, e)), result.mismatches)
 ```
 """
-function verify_checksums(; include_cache::Bool=false, verbose::Bool=false,
-                          collect_mismatches::Bool=false)
+function verify_checksums(;
+        include_cache::Bool = false, verbose::Bool = false,
+        collect_mismatches::Bool = false
+    )
     checked = String[]
     mismatches = ChecksumMismatchError[]
     for spec in MODEL_SPECS

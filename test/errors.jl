@@ -22,6 +22,6 @@ end
     for n in fmt
         @test n in exported
         @test getglobal(EcologicalBayesianNetworks, n) ===
-              getglobal(BayesianNetworkFormats, n)
+            getglobal(BayesianNetworkFormats, n)
     end
 end

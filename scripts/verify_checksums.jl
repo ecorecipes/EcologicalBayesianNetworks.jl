@@ -5,8 +5,10 @@
 #   julia --project scripts/verify_checksums.jl [--cache]
 using EcologicalBayesianNetworks
 
-result = verify_checksums(; include_cache="--cache" in ARGS, verbose=true,
-                          collect_mismatches=true)
+result = verify_checksums(;
+    include_cache = "--cache" in ARGS, verbose = true,
+    collect_mismatches = true
+)
 println(length(result.checked), " file(s) verified")
 if !isempty(result.mismatches)
     println(length(result.mismatches), " mismatch(es):")

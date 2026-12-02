@@ -32,11 +32,11 @@ function set_key!(lines, key, value)
     return lines
 end
 
-updates = Pair{String,Any}[]
+updates = Pair{String, Any}[]
 if is_builtin(spec)
     ir = model_ir(spec)
     push!(updates, "n_nodes" => length(ir.variables))
-    push!(updates, "n_arcs" => sum(length(v.parents) for v in ir.variables; init=0))
+    push!(updates, "n_arcs" => sum(length(v.parents) for v in ir.variables; init = 0))
     push!(updates, "has_decisions" => any(v -> v.kind == DecisionNode, ir.variables))
     push!(updates, "has_utilities" => any(v -> v.kind == UtilityNode, ir.variables))
 else
@@ -46,11 +46,15 @@ else
         # import does not warn or, worse, reject a stale value.
         isempty(spec.sha256) || println("checking $(path) against the recorded sha256")
         path = is_verbatim(spec) ? path :
-               (isempty(spec.sha256) ?
-                (mkpath(dirname(cached_path(spec)));
-                 cp(path, cached_path(spec); force=true);
-                 cached_path(spec)) :
-                import_model(spec.name, path))
+            (
+                isempty(spec.sha256) ?
+                (
+                    mkpath(dirname(cached_path(spec)));
+                    cp(path, cached_path(spec); force = true);
+                    cached_path(spec)
+                ) :
+                import_model(spec.name, path)
+            )
     else
         path = model_path(spec)
     end
@@ -62,12 +66,18 @@ else
         try
             local ir = read_model_file(spec, path)
             push!(updates, "n_nodes" => length(ir.variables))
-            push!(updates,
-                  "n_arcs" => sum(length(v.parents) for v in ir.variables; init=0))
-            push!(updates,
-                  "has_decisions" => any(v -> v.kind == DecisionNode, ir.variables))
-            push!(updates,
-                  "has_utilities" => any(v -> v.kind == UtilityNode, ir.variables))
+            push!(
+                updates,
+                "n_arcs" => sum(length(v.parents) for v in ir.variables; init = 0)
+            )
+            push!(
+                updates,
+                "has_decisions" => any(v -> v.kind == DecisionNode, ir.variables)
+            )
+            push!(
+                updates,
+                "has_utilities" => any(v -> v.kind == UtilityNode, ir.variables)
+            )
         catch e
             println("could not parse $(path): ", sprint(showerror, e))
             println("record the reason in known_parse_issue and fill n_nodes / n_arcs by hand")
