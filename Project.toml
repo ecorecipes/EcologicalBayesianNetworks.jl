@@ -1,6 +1,6 @@
 name = "EcologicalBayesianNetworks"
 uuid = "c6b9e98e-d978-423e-90bc-2541a79df2a3"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Simon Frost"]
 
 [deps]
