@@ -403,53 +403,47 @@ Intelligence Pty Ltd, 2015) and Koalas (record 126, D. Thiruvady, 2015).
 Their manifests in `models/` carry the full citation, DOI and licence
 for each.
 
+## References
+
 ```@raw html
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent" style="margin-top: 0.75em;">
 ```
 
 ```@raw html
-<div id="ref-BNMA" class="csl-entry">
+<div id="ref-BNMA" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
 ```
 
-BNMA. 2026. *The Bayesian Network Model Archive*.
-<https://bnma.co/bnrepo/>.
-
-```@raw html
-</div>
-```
-
-```@raw html
-<div id="ref-ChenPollino2012" class="csl-entry">
-```
-
-Chen, Serena H., and Carmel A. Pollino. 2012. “Good Practice in Bayesian
-Network Modelling.” *Environmental Modelling & Software* 37: 134–45.
-<https://doi.org/10.1016/j.envsoft.2012.03.016>.
+BNMA. 2026. *The Bayesian Network Model Archive*. <https://bnma.co/bnrepo/>.
 
 ```@raw html
 </div>
 ```
 
 ```@raw html
-<div id="ref-Kotalik2026" class="csl-entry">
+<div id="ref-ChenPollino2012" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
 ```
 
-Kotalik, Christopher J., Freya E. Rowland, Bruce G.
-Marcot, et al. 2026. “Causal Networks to Inform Decisions for
-Ecological Restoration.” *Environmental Management* 76 (7).
-<https://doi.org/10.59381/ofwegrfqyo>.
+Chen, Serena H., and Carmel A. Pollino. 2012. “Good Practice in Bayesian Network Modelling.” *Environmental Modelling & Software* 37: 134–45. <https://doi.org/10.1016/j.envsoft.2012.03.016>.
 
 ```@raw html
 </div>
 ```
 
 ```@raw html
-<div id="ref-Marcot2012" class="csl-entry">
+<div id="ref-Kotalik2026" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
 ```
 
-Marcot, Bruce G. 2012. “Metrics for Evaluating Performance and
-Uncertainty of Bayesian Network Models.” *Ecological Modelling* 230:
-50–62. <https://doi.org/10.1016/j.ecolmodel.2012.01.013>.
+Kotalik, Christopher J., Freya E. Rowland, Bruce G. Marcot, et al. 2026. “Causal Networks to Inform Decisions for Ecological Restoration.” *Environmental Management* 76 (7). <https://doi.org/10.59381/ofwegrfqyo>.
+
+```@raw html
+</div>
+```
+
+```@raw html
+<div id="ref-Marcot2012" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
+```
+
+Marcot, Bruce G. 2012. “Metrics for Evaluating Performance and Uncertainty of Bayesian Network Models.” *Ecological Modelling* 230: 50–62. <https://doi.org/10.1016/j.ecolmodel.2012.01.013>.
 
 ```@raw html
 </div>

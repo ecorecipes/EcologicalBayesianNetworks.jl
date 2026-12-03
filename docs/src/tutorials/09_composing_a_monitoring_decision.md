@@ -410,17 +410,14 @@ the result, which is why the two decisions are optimised together.
 ## References
 
 ```@raw html
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent" style="margin-top: 0.75em;">
 ```
 
 ```@raw html
-<div id="ref-Runge2011" class="csl-entry">
+<div id="ref-Runge2011" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
 ```
 
-Runge, Michael C., Sarah J. Converse, and James E. Lyons. 2011. “Which
-Uncertainty? Using Expert Elicitation and Expected Value of Information
-to Design an Adaptive Program.” *Biological Conservation* 144 (4):
-1214–23. <https://doi.org/10.1016/j.biocon.2010.12.020>.
+Runge, Michael C., Sarah J. Converse, and James E. Lyons. 2011. “Which Uncertainty? Using Expert Elicitation and Expected Value of Information to Design an Adaptive Program.” *Biological Conservation* 144 (4): 1214–23. <https://doi.org/10.1016/j.biocon.2010.12.020>.
 
 ```@raw html
 </div>

@@ -356,8 +356,7 @@ forecast_cost = 10.0
 
     (forecast_value = 7.000000000000014, perfect_value = 21.0, cost = 10.0, net_value = -2.999999999999986, commission = false)
 
-The forecast is worth 7, perfect information 21, and this forecast costs
-10. It should not be commissioned even though its cost is below EVPI. In
+The forecast is worth 7, perfect information 21, and this forecast costs 10. It should not be commissioned even though its cost is below EVPI. In
 a substantive application the signal’s accuracy, timing and cost must be
 specified before its expected information value can be compared with
 cost.
@@ -432,29 +431,24 @@ open network glued onto the habitat network.
 ## References
 
 ```@raw html
-<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="refs" class="references csl-bib-body hanging-indent" style="margin-top: 0.75em;">
 ```
 
 ```@raw html
-<div id="ref-Howard1966" class="csl-entry">
+<div id="ref-Howard1966" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
 ```
 
-Howard, Ronald A. 1966. “Information Value Theory.” *IEEE Transactions
-on Systems Science and Cybernetics* 2 (1): 22–26.
-<https://doi.org/10.1109/TSSC.1966.300074>.
+Howard, Ronald A. 1966. “Information Value Theory.” *IEEE Transactions on Systems Science and Cybernetics* 2 (1): 22–26. <https://doi.org/10.1109/TSSC.1966.300074>.
 
 ```@raw html
 </div>
 ```
 
 ```@raw html
-<div id="ref-Runge2011" class="csl-entry">
+<div id="ref-Runge2011" class="csl-entry" style="padding-left: 2em; text-indent: -2em; margin-bottom: 0.75em; overflow-wrap: break-word;">
 ```
 
-Runge, Michael C., Sarah J. Converse, and James E. Lyons. 2011. “Which
-Uncertainty? Using Expert Elicitation and Expected Value of Information
-to Design an Adaptive Program.” *Biological Conservation* 144 (4):
-1214–23. <https://doi.org/10.1016/j.biocon.2010.12.020>.
+Runge, Michael C., Sarah J. Converse, and James E. Lyons. 2011. “Which Uncertainty? Using Expert Elicitation and Expected Value of Information to Design an Adaptive Program.” *Biological Conservation* 144 (4): 1214–23. <https://doi.org/10.1016/j.biocon.2010.12.020>.
 
 ```@raw html
 </div>
